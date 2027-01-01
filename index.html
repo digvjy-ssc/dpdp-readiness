@@ -3,290 +3,458 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DPDP readiness and gap assessment</title>
-<meta name="description" content="A free self-assessment for organisations in India: check readiness against the Digital Personal Data Protection Act 2023 and DPDP Rules 2025, and get a prioritised gap list. Answers stay in your browser.">
-<meta property="og:title" content="DPDP readiness and gap assessment">
-<meta property="og:description" content="Check your organisation against the DPDP Act 2023 and Rules 2025 and get a prioritised gap list. Free, private, no sign-up.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d3f8f'/%3E%3Cpath d='M9 17l4 4 10-11' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<script>try{var t=localStorage.getItem("dpdp-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<title>DPDP compliance workbench: readiness, gaps and implementation</title>
+<meta name="description" content="A free, step-by-step workbench for implementing India's Digital Personal Data Protection Act 2023 and DPDP Rules 2025: scope, readiness checklist, gap register, data inventory, safeguards, action plan, roadmap, rights requests and document register. Data stays in your browser.">
+<meta property="og:title" content="DPDP compliance workbench">
+<meta property="og:description" content="Step-by-step DPDP Act 2023 and Rules 2025 implementation: readiness check, gap register, inventory, plan, roadmap and registers. Free, private, no sign-up.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111'/%3E%3Cpath d='M9 17l4 4 10-11' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("dpdpw-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbfbfd,#0f1420);--card:light-dark(#fff,#161d2c);--ink:light-dark(#141a2b,#e9edf6);--soft:light-dark(#4a5268,#b3bbcf);--mute:light-dark(#6b7389,#8d96ad);--line:light-dark(#dfe3ec,#2a3346);--fill:light-dark(#f1f3f8,#1c2435);--acc:light-dark(#1d3f8f,#8fb0ff);--accbg:light-dark(#1d3f8f,#2b4fa8);--ok:light-dark(#1f7a4d,#5fd39a);--part:light-dark(#8a5a00,#f0c060);--gap:light-dark(#b3261e,#ff8a80)}
+:root{color-scheme:light dark;
+--bg:light-dark(#e4e7eb,#15181c);--panel:light-dark(#fff,#1f242a);--ink:light-dark(#121518,#eceff2);--soft:light-dark(#434a53,#b4bcc6);--mute:light-dark(#69717b,#8c949e);
+--line:light-dark(#cdd2d8,#343b44);--fill:light-dark(#f1f3f5,#272d34);--steel:light-dark(#2f3a45,#c8d0d9);--btn:light-dark(#20272e,#e6ebf0);--btnink:light-dark(#fff,#111);
+--ok:light-dark(#2d6a4f,#7fd1a7);--part:light-dark(#7a5a12,#e2bf6a);--red:light-dark(#c1121f,#ff6b6b);--read:#0b0d0f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif}
-h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.15;margin:0;text-wrap:balance}
-h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:clamp(23px,2.6vw,29px);margin-bottom:10px}h3{font-size:19px;font-family:"Source Sans 3",sans-serif;font-weight:700}
-p{margin:0 0 12px;max-width:72ch;color:var(--soft)}
-a{color:var(--acc);text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header.top{border-bottom:1px solid var(--line);background:var(--card)}
-.bar{display:flex;align-items:center;gap:14px;min-height:62px;flex-wrap:wrap}
-.brand{font-weight:700;font-size:18px;display:flex;align-items:center;gap:10px;margin-right:auto}
-.brand i{width:30px;height:30px;border-radius:7px;background:var(--accbg);display:grid;place-items:center;color:#fff;font-style:normal;font-size:16px}
-.btn{font:600 16px "Source Sans 3",sans-serif;min-height:42px;padding:0 16px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.btn:hover{border-color:var(--acc)}
-.btn.main{background:var(--accbg);border-color:var(--accbg);color:#fff}
-nav.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:2px}
-nav.tabs button{font:600 16px "Source Sans 3",sans-serif;background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;color:var(--soft);cursor:pointer;white-space:nowrap}
-nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
-.hero{padding:34px 0 10px}
-.lede{font-size:19px;color:var(--soft);margin-top:12px}
-.note{border-left:4px solid var(--acc);background:var(--fill);padding:14px 18px;border-radius:0 8px 8px 0;margin:18px 0;max-width:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(26px,3.4vw,36px);font-weight:800}h2{font-size:22px;font-weight:700;margin-bottom:8px}h3{font-size:17px;font-weight:700}
+p{margin:0 0 10px;max-width:78ch;color:var(--soft)}
+a{color:var(--steel);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--steel);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{background:var(--read);color:#e9edf1}
+.bar{display:flex;align-items:center;gap:12px;min-height:58px;flex-wrap:wrap}
+.brand{font:800 18px "Inter Tight",sans-serif;margin-right:auto;letter-spacing:.01em}
+.brand small{font:500 13px Inter,sans-serif;color:#9aa3ad;margin-left:10px}
+.hbtn{font:600 14px Inter,sans-serif;min-height:36px;padding:0 12px;border-radius:6px;border:1px solid #3a424b;background:#1a1f24;color:#e9edf1;cursor:pointer}
+.hbtn:hover{border-color:#8c949e}
+.note{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--steel);border-radius:8px;padding:12px 16px;margin:16px 0 0;font-size:15px;color:var(--soft)}
 .note b{color:var(--ink)}
-section{padding:22px 0}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
-.score{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:26px;align-items:start}
-@media(max-width:760px){.score{grid-template-columns:minmax(0,1fr)}}
-.big{font:700 64px/1 "Source Serif 4",serif}
-.band{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:6px;font-weight:700;font-size:15px;background:var(--fill)}
-.meta{color:var(--mute);font-size:15px;margin-top:10px}
-.dom{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px;padding:5px 0}
-.track{height:9px;background:var(--fill);border-radius:5px;overflow:hidden}.track i{display:block;height:100%;background:var(--acc)}
-.dom b{text-align:right;font-weight:600}
-.scope{display:grid;gap:0}
-.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
-.q:first-child{border-top:0}
-.q small{display:block;color:var(--mute);font-size:15px}
-.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{font:600 15px "Source Sans 3",sans-serif;border:0;background:var(--card);color:var(--soft);padding:8px 13px;min-height:40px;cursor:pointer;border-left:1.5px solid var(--line)}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;margin-top:16px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+.rail{position:sticky;top:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px}
+@media(max-width:900px){.rail{position:static;display:flex;overflow-x:auto;gap:4px}}
+.rail button{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;text-align:left;font:500 15px Inter,sans-serif;background:none;border:0;border-radius:7px;padding:9px 8px;color:var(--soft);cursor:pointer}
+@media(max-width:900px){.rail button{width:auto;white-space:nowrap;grid-template-columns:24px auto auto}}
+.rail button:hover{background:var(--fill)}
+.rail button[aria-current=step]{background:var(--fill);color:var(--ink);font-weight:600;box-shadow:inset 3px 0 0 var(--steel)}
+.rail .n{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:700 13px "Inter Tight",sans-serif}
+.rail .done .n{background:var(--ok);border-color:var(--ok);color:#fff}
+.rail .st{font-size:12.5px;color:var(--mute)}
+.view{min-width:0}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 16px}
+@media(max-width:700px){.why{grid-template-columns:minmax(0,1fr)}}
+.why div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 13px;font-size:14.5px;color:var(--soft)}
+.why b{display:block;font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:3px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.kicker{font:700 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.readout{background:var(--read);color:#f2f4f6;border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.readout .big{font:800 64px/1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.readout .band{font-weight:600;color:#c9d0d7}
+.readout .meter{height:8px;background:#2a3038;border-radius:4px;overflow:hidden}.readout .meter i{display:block;height:100%;background:#f2f4f6}
+.readout small{color:#9aa3ad}
+.grid2{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:14px}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)!important}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.fig b{display:block;font:800 28px/1.1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.fig span{font-size:13.5px;color:var(--mute)}
+.fig.alarm b{color:var(--red)}
+.dom{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14.5px;padding:4px 0}
+.track{height:8px;background:var(--fill);border-radius:4px;overflow:hidden}.track i{display:block;height:100%;background:var(--steel)}
+.dom b{text-align:right;font-variant-numeric:tabular-nums}
+.btn{font:600 14.5px Inter,sans-serif;min-height:38px;padding:0 14px;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--steel)}
+.btn.main{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
+.btn.sm{min-height:32px;padding:0 10px;font-size:13.5px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0 30px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;flex-shrink:0}
+.seg button{font:600 13.5px Inter,sans-serif;border:0;background:var(--panel);color:var(--soft);padding:7px 11px;min-height:36px;cursor:pointer;border-left:1px solid var(--line)}
 .seg button:first-child{border-left:0}
-.seg button[aria-pressed=true]{background:var(--accbg);color:#fff}
-.seg button[data-v=yes][aria-pressed=true]{background:var(--ok)}
-.seg button[data-v=partial][aria-pressed=true]{background:var(--part)}
-.seg button[data-v=no][aria-pressed=true]{background:var(--gap)}
-:root[data-theme=dark] .seg button[aria-pressed=true]{color:#0f1420}
-.domain{margin-top:26px}
-.domain>h2{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.domain>h2 span{font:600 15px "Source Sans 3",sans-serif;color:var(--mute)}
-.ctl{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:10px;padding:16px 18px;margin-top:12px}
-.ctl[data-a=yes]{border-left-color:var(--ok)}.ctl[data-a=partial]{border-left-color:var(--part)}.ctl[data-a=no]{border-left-color:var(--gap)}
-.ctl .head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:start}
+.seg button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.seg button[data-v=no][aria-pressed=true]{background:var(--red);color:#fff}
+.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.q:first-child{border-top:0}
+.q small{display:block;color:var(--mute);font-size:14px}
+.field{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+input,select,textarea{font:15px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%}
+textarea{min-height:38px;resize:vertical}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:600 13.5px Inter,sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--soft);border-radius:999px;padding:4px 11px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.domain{margin-top:20px}
+.domain>h2{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:19px}
+.domain>h2 span{font:500 13.5px Inter,sans-serif;color:var(--mute)}
+.ctl{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:9px;padding:14px 16px;margin-top:10px}
+.ctl[data-a=yes]{border-left-color:var(--ok)}.ctl[data-a=partial]{border-left-color:var(--part)}.ctl[data-a=no]{border-left-color:var(--red)}
+.ctl .head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:start}
 @media(max-width:640px){.ctl .head,.q{grid-template-columns:minmax(0,1fr)}}
-.ref{font-size:14px;color:var(--mute);margin-top:3px}
+.ref{font-size:13px;color:var(--mute);margin-top:2px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.tag{font-size:13.5px;font-weight:600;padding:1px 8px;border-radius:5px;background:var(--fill);color:var(--soft)}
-.tag.h{color:var(--gap)}
-details{margin-top:8px}
-summary{cursor:pointer;font-weight:600;color:var(--acc);font-size:15.5px}
-details div{padding:8px 0 0}
-details p{font-size:16px}
-.ev{font-size:15.5px;color:var(--soft)}
-.act{display:none;margin-top:10px;padding:10px 14px;border-radius:8px;background:var(--fill);font-size:16px}
+.tag{font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:4px;background:var(--fill);color:var(--soft)}
+.ev{font-size:14.5px;color:var(--soft)}
+details{margin-top:6px}summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var(--steel)}
+details>div{padding-top:6px}details p,details li{font-size:14.5px}
+details ul{margin:4px 0 6px;padding-left:20px;color:var(--soft)}
+.act{display:none;margin-top:8px;padding:9px 12px;border-radius:7px;background:var(--fill);font-size:14.5px}
 .ctl[data-a=no] .act,.ctl[data-a=partial] .act{display:block}
-.act b{color:var(--gap)}
-textarea{width:100%;margin-top:10px;font:15.5px "Source Sans 3",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:42px;resize:vertical}
-.off{display:none}
-table{width:100%;border-collapse:collapse;font-size:15.5px}
-th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:14px;color:var(--mute);font-weight:600}
-.p{font-weight:700;white-space:nowrap}.p1{color:var(--gap)}.p2{color:var(--part)}.p3{color:var(--soft)}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
-.steps{margin:0;padding-left:22px;color:var(--soft)}.steps li{margin-bottom:8px}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:14px}
-.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-.facts b{display:block;font:700 21px "Source Serif 4",serif;margin-bottom:4px}
-.facts span{font-size:15.5px;color:var(--soft)}
-footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 0 40px;font-size:15px;color:var(--mute)}
-footer p{font-size:15px;color:var(--mute)}
+.act b{color:var(--red)}
+.ctlf{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:8px;margin-top:8px}
+@media(max-width:640px){.ctlf{grid-template-columns:minmax(0,1fr)}}
+.off{display:none!important}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:9px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;background:var(--fill)}
+td input,td select,td textarea{padding:5px 7px;font-size:14px;min-width:110px;border-color:transparent;background:transparent}
+td input:hover,td select:hover,td textarea:hover,td input:focus,td select:focus,td textarea:focus{border-color:var(--line);background:var(--panel)}
+td.w input,td.w textarea{min-width:220px}
+tr.overdue td:first-child{box-shadow:inset 4px 0 0 var(--red)}
+.del{border:0;background:none;color:var(--mute);cursor:pointer;font-size:18px;line-height:1;padding:4px 6px}
+.del:hover{color:var(--red)}
+.p{font-weight:700;white-space:nowrap}.p1{color:var(--red)}.p2{color:var(--part)}.p3{color:var(--soft)}
+.red{color:var(--red);font-weight:600}
+.list{margin:0;padding:0;list-style:none}.list li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}.list li:first-child{border-top:0}
+.list small{color:var(--mute);white-space:nowrap}
+.rm{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px}
+.rm svg{display:block;min-width:820px;width:100%;height:auto}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+footer{margin-top:20px;padding:20px 0 40px;border-top:1px solid var(--line)}
+footer p{font-size:14px;color:var(--mute)}
 [hidden]{display:none!important}
-@media print{header.top,.row,.seg,textarea,nav.tabs,.btn,details{display:none!important}.ctl{break-inside:avoid}body{background:#fff}}
+@media print{header,.rail,.nav,.row,.seg,.btn,.del,.note,details{display:none!important}.layout{display:block}body{background:#fff}.ctl,.panel{break-inside:avoid}td input,td select,td textarea{border:0}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
- <div class="bar"><span class="brand"><i>✓</i>DPDP readiness</span>
-  <button class="btn" id="themeBtn" type="button">Dark</button>
- </div>
- <nav class="tabs" role="tablist" aria-label="Sections">
-  <button role="tab" data-t="start" aria-selected="true">How to use</button>
-  <button role="tab" data-t="check" aria-selected="false">Assessment</button>
-  <button role="tab" data-t="gaps" aria-selected="false">Gap report</button>
-  <button role="tab" data-t="law" aria-selected="false">Key dates</button>
- </nav>
+<header><div class="wrap bar">
+ <span class="brand">DPDP compliance workbench<small>Act 2023 · Rules 2025</small></span>
+ <button class="hbtn" id="exportBtn" type="button" title="Save all your work as a file">Back up</button>
+ <label class="hbtn" style="display:inline-grid;place-items:center" title="Load a backup file">Restore<input type="file" id="importIn" accept="application/json" hidden></label>
+ <button class="hbtn" id="themeBtn" type="button">Dark</button>
 </div></header>
 
-<main class="wrap">
+<div class="wrap">
+ <div class="note"><b>For anyone using this page:</b> work through the steps to check your organisation’s readiness, record gaps and plan the implementation. It is a self-assessment and planning aid, not legal advice, an audit or a certification; confirm interpretations with qualified counsel. Everything you enter is saved only in this browser on this device. Use <b>Back up</b> regularly, and to move your work to another device.</div>
 
-<div id="start" class="view">
- <div class="hero">
-  <h1>DPDP readiness and gap assessment</h1>
-  <p class="lede">A structured self-assessment against the Digital Personal Data Protection Act 2023 and the DPDP Rules 2025. Answer each control honestly, and the tool produces a weighted readiness score and a prioritised gap list you can take to management.</p>
+ <div class="layout">
+  <nav class="rail" aria-label="Steps" id="rail"></nav>
+  <main id="main">
+
+<section class="view" id="v-overview">
+ <h1>Overview</h1>
+ <div class="why" data-why="overview"></div>
+ <div class="grid2">
+  <div class="readout"><span class="kicker" style="color:#9aa3ad">Weighted readiness</span><div class="big" id="pct">0%</div><div class="band" id="band">Not started</div><div class="meter"><i id="meter"></i></div><small id="answered"></small></div>
+  <div class="panel" style="margin:0"><div class="kicker">Score by domain</div><div id="domBars"></div></div>
  </div>
- <div class="note"><b>For anyone using this page:</b> use it to check your organisation’s readiness and run a first gap analysis. It is a self-assessment, not legal advice, an audit or a certification. Your answers are saved only in this browser on this device; nothing is sent anywhere. Confirm interpretations with qualified counsel before acting on them.</div>
- <section>
-  <h2>How to run it well</h2>
-  <ol class="steps">
-   <li><b>Answer the scope questions first.</b> They switch on only the controls that apply to you, such as children’s data, cross-border transfers or Significant Data Fiduciary duties.</li>
-   <li><b>Work through each control with the person who owns the process</b>, not from memory. HR, IT, sales, marketing and vendor management each hold part of the answer.</li>
-   <li><b>Answer on evidence.</b> “Yes” means you can show a current document, record or configuration today. If it exists but is incomplete, untested or undocumented, it is “Partial”.</li>
-   <li><b>Review the gap report.</b> Gaps are ranked P1 to P3 by legal weight and answer. Add an owner and date to each, then copy it into Excel or save it as a PDF.</li>
-   <li><b>Repeat quarterly</b> until 13 May 2027, when most obligations take effect, and after any major change in systems or vendors.</li>
-  </ol>
-  <div class="row"><button class="btn main" type="button" data-go="check">Start the assessment</button></div>
- </section>
- <section>
-  <h2>What the score means</h2>
-  <p>Each control carries a weight: 3 for obligations with the heaviest penalties or widest impact, 2 for core process duties, 1 for supporting practice. “Yes” earns full weight, “Partial” half, “No” and unanswered nothing. “Not applicable” is excluded. The score is a guide to priorities, not a measure of legal compliance.</p>
- </section>
-</div>
+ <div class="figs" style="margin:14px 0" id="figs"></div>
+ <div class="grid2" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+  <div class="panel"><h3>Next six tasks due</h3><ul class="list" id="nextTasks"></ul></div>
+  <div class="panel"><h3>Commencement timeline</h3><ul class="list">
+   <li><span>DPDP Rules notified; Data Protection Board provisions in force</span><small>13 Nov 2025</small></li>
+   <li><span>Consent manager registration provisions in force</span><small>13 Nov 2026</small></li>
+   <li><span><b>Most obligations apply</b>: notice, consent, safeguards, breach intimation, rights, retention, children’s data</span><small>13 May 2027</small></li>
+  </ul><p style="margin-top:10px;font-size:14px">Maximum penalties run to ₹250 crore for failing to take reasonable security safeguards, and ₹200 crore for failing to notify a breach. Check the Gazette for any change in dates.</p></div>
+ </div>
+</section>
 
-<div id="check" class="view" hidden>
- <section>
-  <div class="panel score">
-   <div><div class="big" id="pct">0%</div><span class="band" id="bandTxt">Not started</span><div class="meta" id="answered"></div></div>
-   <div id="domBars"></div>
+<section class="view" id="v-scope" hidden>
+ <h1>Step 1. Scope and organisation</h1>
+ <div class="why" data-why="scope"></div>
+ <div class="panel">
+  <h3>Organisation</h3>
+  <div class="row" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px">
+   <label class="field">Legal entity name<input data-org="entity" placeholder="e.g. Example Technologies Private Limited"></label>
+   <label class="field">Data Protection Lead (name, appointed in writing)<input data-org="lead" placeholder="Name and date of appointment"></label>
+   <label class="field">Accountable executive<input data-org="exec" placeholder="Director or CXO who signs off"></label>
   </div>
- </section>
- <section>
-  <h2>1. Scope</h2>
-  <p>These decide which controls apply. Change them at any time.</p>
-  <div class="panel scope" id="scope"></div>
- </section>
+  <label class="field">Divisions or functions in scope (comma separated; used for owner suggestions)<textarea data-org="divisions"></textarea></label>
+ </div>
+ <div class="panel"><h3>Applicability</h3><p style="font-size:14.5px">Each answer switches the related controls on or off in the checklist. Answer “Yes” if unsure, and confirm later.</p><div id="scopeQs"></div></div>
+</section>
+
+<section class="view" id="v-check" hidden>
+ <h1>Step 2. Readiness checklist</h1>
+ <div class="why" data-why="check"></div>
+ <div class="row"><span class="kicker" style="margin:0">Show</span><div class="chips" id="ctlFilter"></div></div>
  <div id="controls"></div>
- <div class="row"><button class="btn main" type="button" data-go="gaps">See the gap report</button><button class="btn" type="button" id="reset">Clear all answers</button></div>
+ <h2 style="margin-top:26px">Gap register</h2>
+ <p id="gapSum"></p>
+ <div class="row"><button class="btn main" type="button" id="gapAll">Add all P1 gaps to the plan</button><button class="btn" type="button" id="gapCopy">Copy for Excel</button><button class="btn" type="button" id="gapCsv">Download CSV</button><span id="gapMsg" style="font-size:14px;color:var(--mute)"></span></div>
+ <div class="tw"><table><thead><tr><th>Priority</th><th>Control</th><th>Status</th><th>Owner</th><th>Reference</th><th>Recommended action</th><th></th></tr></thead><tbody id="gapRows"></tbody></table></div>
+</section>
+
+<section class="view" id="v-inventory" hidden><h1>Step 3. Data inventory</h1><div class="why" data-why="inventory"></div><div data-table="inventory"></div></section>
+<section class="view" id="v-safeguards" hidden><h1>Step 4. Safeguards</h1><div class="why" data-why="safeguards"></div><div data-table="safeguards"></div></section>
+<section class="view" id="v-tasks" hidden><h1>Step 5. Action plan</h1><div class="why" data-why="tasks"></div><div data-table="tasks"></div></section>
+<section class="view" id="v-roadmap" hidden><h1>Step 6. Roadmap</h1><div class="why" data-why="roadmap"></div><div class="rm" id="roadmap"></div>
+ <div class="legend"><span><i style="background:var(--mute)"></i>Not started</span><span><i style="background:var(--part)"></i>In progress</span><span><i style="background:var(--ok)"></i>Done</span><span><i style="background:var(--red)"></i>Overdue or blocked</span></div></section>
+<section class="view" id="v-requests" hidden><h1>Step 7. Rights requests and grievances</h1><div class="why" data-why="requests"></div><div data-table="requests"></div></section>
+<section class="view" id="v-documents" hidden><h1>Step 8. Documents</h1><div class="why" data-why="documents"></div><div data-table="documents"></div></section>
+
+   <div class="nav"><button class="btn" type="button" id="prevBtn">← Previous</button><button class="btn main" type="button" id="nextBtn">Next step →</button></div>
+  </main>
+ </div>
+
+ <footer>
+  <p>A personal, independent project by <a href="https://digvjy-ssc.github.io/">Digvijay Chouhan</a>, information security and data protection practitioner. Not affiliated with MeitY, the Data Protection Board of India or any employer. Section and rule references are to the DPDP Act 2023 and DPDP Rules 2025 as notified; verify against the <a href="https://www.meity.gov.in/data-protection-framework">official text</a>.</p>
+  <p>Provided as is for self-assessment and planning. Not legal advice. Last reviewed January 2027. <button class="btn sm" id="resetAll" type="button">Clear all my data</button></p>
+ </footer>
 </div>
-
-<div id="gaps" class="view" hidden>
- <section>
-  <h2>Gap report</h2>
-  <p id="gapSum"></p>
-  <div class="row"><button class="btn main" type="button" id="copy">Copy for Excel</button><button class="btn" type="button" id="csv">Download CSV</button><button class="btn" type="button" onclick="print()">Print or save as PDF</button><span class="meta" id="copied"></span></div>
-  <div class="panel" style="overflow-x:auto"><table><thead><tr><th>Priority</th><th>Control</th><th>Status</th><th>Reference</th><th>Recommended action</th></tr></thead><tbody id="gapRows"></tbody></table></div>
-  <p class="meta" style="margin-top:12px">P1: high-weight obligation not in place. P2: high-weight obligation partly in place, or a core duty not in place. P3: everything else open. Unanswered controls are listed separately so nothing is silently treated as done.</p>
- </section>
-</div>
-
-<div id="law" class="view" hidden>
- <section>
-  <h2>Key dates and exposure</h2>
-  <p>The DPDP Rules 2025 were notified on 13 November 2025 and commence in phases. Check the official gazette for any change.</p>
-  <div class="facts">
-   <div><b>13 Nov 2025</b><span>Rules notified. Provisions setting up the Data Protection Board took effect.</span></div>
-   <div><b>13 Nov 2026</b><span>Consent manager registration provisions took effect, twelve months after notification.</span></div>
-   <div><b>13 May 2027</b><span>Most obligations apply: notice, consent, security safeguards, breach intimation, rights, retention and children’s data.</span></div>
-  </div>
-  <h2 style="margin-top:28px">Maximum penalties (Schedule to the Act)</h2>
-  <div class="facts">
-   <div><b>₹250 crore</b><span>Failure to take reasonable security safeguards to prevent a personal data breach.</span></div>
-   <div><b>₹200 crore</b><span>Failure to notify the Board and affected individuals of a breach.</span></div>
-   <div><b>₹200 crore</b><span>Breach of the additional obligations for children’s data.</span></div>
-   <div><b>₹150 crore</b><span>Breach of the additional obligations of a Significant Data Fiduciary.</span></div>
-   <div><b>₹50 crore</b><span>Breach of any other provision of the Act or Rules.</span></div>
-  </div>
-  <p style="margin-top:18px">Primary sources: <a href="https://www.meity.gov.in/data-protection-framework">MeitY data protection framework</a>, with the Act and the Rules as published in the Gazette of India.</p>
- </section>
-</div>
-
-</main>
-
-<footer><div class="wrap">
- <p>A personal, independent project by <a href="https://digvjy-ssc.github.io/">Digvijay Chouhan</a>, information security and data protection practitioner. Not affiliated with MeitY, the Data Protection Board of India or any employer.</p>
- <p>Provided as is, for self-assessment only. It does not constitute legal advice. Last reviewed January 2027.</p>
-</div></footer>
 
 <script>
 {
-const SCOPE=[
- ['children','Do you process personal data of children (under 18) or persons with disabilities who have a lawful guardian?','Includes student records, family details collected from employees, and consumer apps open to minors.'],
- ['processors','Do vendors or service providers process personal data on your behalf?','Payroll, HR software, cloud hosting, CRM, email marketing, call centres, background checks.'],
- ['sdf','Have you been, or could you be, notified as a Significant Data Fiduciary?','The government notifies SDFs based on volume and sensitivity of data, risk to individuals and national interest.'],
- ['xborder','Is personal data stored or accessed outside India?','Includes overseas cloud regions, a foreign parent company, and offshore support teams viewing records.'],
- ['platform','Are you an e-commerce, online gaming or social media platform with a large user base in India?','The Third Schedule sets fixed erasure periods for these classes when users are inactive.']
-];
-const D={gov:'Governance and accountability',map:'Data inventory and lawful basis',notice:'Notice and consent',rights:'Rights and grievances',sec:'Security safeguards',breach:'Breach response',ret:'Retention and erasure',vend:'Processors and vendors',kids:'Children and guardians',sdf:'Significant Data Fiduciary',xb:'Cross-border transfer'};
-/* id, domain, weight, title, ref, evidence, why, example, action, scope-key */
-const C=[
- ['g1','gov',3,'A named person is accountable for data protection, with authority and time to do it','S. 8(1), S. 8(9)','Written appointment; role description; published business contact for data protection queries','The Act holds the Data Fiduciary responsible regardless of what vendors do. Without a named owner, obligations fall between IT, HR and legal.','A mid-size firm appoints a Data Protection Lead reporting to a director, and publishes a contact email on its website and in every notice.','Appoint a data protection lead in writing, define authority and reporting line, and publish a business contact.'],
- ['g2','gov',2,'A board-approved data protection policy exists and staff are trained on it','S. 8(4)','Approved policy; training records; attendance or completion rates','Technical and organisational measures must be appropriate. A policy nobody has read does not meet that test.','Annual 30-minute training with a short quiz for all staff; role-based sessions for HR, sales and support.','Draft and approve the policy, then run training with completion tracking.'],
- ['m1','map',3,'You maintain an inventory of personal data: what, whose, why, where, who can access it, how long','S. 8(1), S. 8(7)','Data inventory or records of processing, reviewed in the last twelve months','Every other obligation depends on knowing what you hold. Notices, retention, breach assessment and rights requests all start here.','The inventory shows that recruitment CVs sit in three places: the careers mailbox, the ATS and a shared drive.','Build the inventory division by division; start with HR, customers and marketing.'],
- ['m2','map',3,'Each processing purpose has a recorded lawful basis: consent or a specified legitimate use','S. 4, S. 7','Purpose register mapping each activity to consent or a clause of Section 7','Processing without consent is allowed only for the legitimate uses listed in Section 7, such as employment purposes or legal obligations. Anything else needs consent.','Payroll relies on employment purposes under S. 7; marketing emails need consent.','Map every purpose to its basis; where none applies, stop the processing or obtain consent.'],
- ['n1','notice',3,'Notices are given at or before collection, in clear and plain language','S. 5, Rule 3','Current notices for each collection point: website, app, forms, employee onboarding','The notice must itemise the data and the purpose, and explain how to withdraw consent, exercise rights and complain to the Board.','A job application form links to a one-page notice listing the fields collected, why, how long they are kept and whom to contact.','Draft notices for each collection point that meet Rule 3 and make them available before data is collected.'],
- ['n2','notice',2,'Notices are available in English or a language of the Eighth Schedule where users need it','S. 5(3)','Translated notices; language selector','Individuals may ask for the notice in any of the 22 scheduled languages.','A consumer app serving Gujarat offers the notice in Gujarati and Hindi as well as English.','Identify the languages your users need and publish translated notices.'],
- ['n3','notice',3,'Consent is free, specific, informed, unconditional and unambiguous, given by a clear affirmative action','S. 6(1)','Screenshots of consent flows; no pre-ticked boxes; consent logs with time and version','Bundled or pre-ticked consent is invalid. Consent for one purpose cannot be stretched to another.','Separate tick boxes for service updates and for marketing; the service works without the marketing box ticked.','Redesign consent flows, unbundle purposes and keep consent logs.'],
- ['n4','notice',2,'Withdrawing consent is as easy as giving it, and processing stops within a reasonable time','S. 6(4), S. 6(6)','Withdrawal mechanism; process to stop processing and notify processors','If giving consent takes one click, withdrawing it should too. Processors must also stop.','An unsubscribe link and a preferences page; a script removes the contact from the CRM and the email tool within 48 hours.','Build a withdrawal path of equal ease and a process to propagate it to processors.'],
- ['r1','rights',3,'Individuals can request access, correction, completion, updating and erasure of their data','S. 11, S. 12, Rule 14','Published request channel; request log; response templates','Rights apply to customers, employees and candidates alike. The means of making a request must be published.','A web form and an email address, with identity checks proportionate to the request.','Publish a request channel, set up a request log and assign owners.'],
- ['r2','rights',2,'A grievance process responds within the set period, with escalation to the Board explained','S. 13, Rule 14','Grievance procedure; response times; sample responses','Individuals must use your grievance process before approaching the Board. Responses are due within a period not exceeding 90 days.','A 30-day internal target, tracked weekly, well inside the legal limit.','Write the grievance procedure with a response target and track it.'],
- ['r3','rights',1,'Individuals can nominate another person to exercise their rights on death or incapacity','S. 14','Nomination mechanism described in the notice','A lesser-known right, but it must be possible.','The request form includes a nomination option.','Add a nomination option to the rights process.'],
- ['s1','sec',3,'Reasonable security safeguards protect personal data: encryption or masking, access control, monitoring','S. 8(5), Rule 6','Security standard; encryption settings; access reviews; monitoring evidence','This carries the highest penalty in the Act, up to ₹250 crore, if a breach follows a failure of safeguards.','Laptops encrypted, MFA on email and HR systems, quarterly access reviews for systems holding personal data.','Assess safeguards for each system in the inventory and close gaps, starting with systems holding the most sensitive data.'],
- ['s2','sec',2,'Logs of access to personal data are kept and monitored, and retained for at least one year','Rule 6, Rule 8(3)','Log configuration; retention settings; alert examples','Logs let you detect, investigate and prove what happened in a breach.','Cloud audit logs exported to a store kept for 13 months; alerts on bulk downloads.','Enable and retain access logs for at least one year; define who reviews them.'],
- ['s3','sec',2,'Backups and continuity measures protect the availability and integrity of personal data','Rule 6','Backup schedule; restore test results','A breach includes loss of access to data, not only disclosure.','Nightly backups with a quarterly restore test, recorded.','Set up backups for systems in scope and test restores.'],
- ['b1','breach',3,'A breach procedure covers detection, assessment and intimation to the Board and affected individuals','S. 8(6), Rule 7','Approved breach procedure; notification templates; contact list','Every personal data breach must be reported to the Board and to each affected individual, with no materiality threshold. A detailed report to the Board is due within 72 hours.','An incident playbook with named roles, a severity guide and pre-drafted notices in plain language.','Write the breach procedure with Rule 7 timelines and templates.'],
- ['b2','breach',2,'The breach procedure has been tested in the last twelve months','S. 8(5)','Tabletop exercise record with lessons learned','Untested procedures fail under pressure, especially on weekends.','A two-hour tabletop on a lost laptop holding payroll data, with actions tracked to closure.','Run a tabletop exercise and fix what it reveals.'],
- ['e1','ret',3,'Retention periods are defined for each purpose, and data is erased when the purpose is served or consent is withdrawn','S. 8(7), Rule 8','Retention schedule; evidence of deletion runs','Keeping data “just in case” is not allowed once the purpose is served, unless another law requires retention.','Unsuccessful candidates’ CVs deleted after twelve months unless they agree to stay in the talent pool.','Build a retention schedule from the inventory and automate deletion where possible.'],
- ['e2','ret',2,'Individuals are told before their data is erased for inactivity','Rule 8, Third Schedule','Notice template; process for the 48-hour warning','For listed platforms, erasure after the set inactivity period must be preceded by at least 48 hours’ notice.','An automated email two days before account deletion, with a link to log in and keep the account.','Set up the inactivity warning and erasure process.','platform'],
- ['v1','vend',3,'Processors are engaged only under a valid contract with data protection terms','S. 8(2)','Contracts or addenda covering purpose, security, breach notice, sub-processing, return or deletion','You remain responsible for what your processors do with the data.','A standard data processing addendum signed by all vendors handling employee or customer data.','List processors from the inventory and put compliant terms in place, highest risk first.','processors'],
- ['v2','vend',2,'Processors are assessed for security before onboarding and reviewed periodically','S. 8(5)','Vendor due diligence records; review schedule','A contract without checks gives false comfort.','A short security questionnaire at onboarding and an annual review for critical vendors.','Introduce vendor due diligence proportionate to risk.','processors'],
- ['k1','kids',3,'Verifiable consent is obtained from a parent or lawful guardian before processing a child’s data','S. 9(1), Rule 10','Age-gating and parental verification flow; records','Consent from the child alone is not valid. Verification must be reliable.','An education app verifies the parent through an existing verified account or a government-issued token before enrolment.','Design age-gating and verifiable parental consent.','children'],
- ['k2','kids',3,'No tracking, behavioural monitoring or targeted advertising directed at children','S. 9(3)','Advertising and analytics configuration for child users','This is an absolute restriction, subject only to notified exemptions.','Ad and analytics tags disabled for accounts flagged as under 18.','Switch off tracking and targeted advertising for child users.','children'],
- ['f1','sdf',3,'A Data Protection Officer based in India is appointed, reporting to the board','S. 10(2)(a)','Appointment letter; published contact','A mandatory role for Significant Data Fiduciaries, distinct from a general data protection contact.','A DPO in Bengaluru reporting to the board’s risk committee.','Appoint an India-based DPO and publish the contact.','sdf'],
- ['f2','sdf',3,'Data protection impact assessments and an annual independent data audit are carried out','S. 10(2)(b)-(c), Rule 13','DPIA reports; audit report; board minutes','Significant Data Fiduciaries must assess and audit annually and act on the findings.','Annual audit by an independent auditor, with findings presented to the board.','Plan the DPIA and annual audit cycle.','sdf'],
- ['x1','xb',2,'Cross-border transfers are mapped and checked against any country restrictions notified by the government','S. 16, Rule 15','Transfer map; check of notified restrictions; contracts','Transfers are permitted unless the government restricts a country, but sector regulators may impose stricter rules.','A transfer map shows HR data in a US cloud region and support access from the Philippines.','Map transfers and monitor notifications and sector rules.','xborder']
-];
-const W={3:'High',2:'Medium',1:'Low'};
-const KEY='dpdp-self-assessment-v1';
-let S={scope:{},a:{},n:{}};
-try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const applies=c=>!c[9]||S.scope[c[9]]==='yes';
-const seg=(name,opts,val)=>`<div class="seg" role="group" aria-label="${esc(name)}">${opts.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${val===v}">${t}</button>`).join('')}</div>`;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DEADLINE='2027-05-13';
+const today=()=>new Date().toISOString().slice(0,10);
+const days=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+const uid=()=>Math.random().toString(36).slice(2,9);
 
-$('#scope').innerHTML=SCOPE.map(([k,q,h])=>`<div class="q" data-s="${k}"><div>${q}<small>${h}</small></div>${seg(q,[['yes','Yes'],['no','No']],S.scope[k])}</div>`).join('');
+const STEPS=[
+ ['overview','Overview'],['scope','Scope'],['check','Readiness checklist'],['inventory','Data inventory'],['safeguards','Safeguards'],['tasks','Action plan'],['roadmap','Roadmap'],['requests','Rights requests'],['documents','Documents']];
+const WHY={
+ overview:['Shows where you stand across every step in one place.','Gives management a single readiness figure, the open P1 gaps and what is due next.','Nothing; it fills in as you complete the steps.'],
+ scope:['Obligations depend on what you process and how. Children’s data, vendors, overseas access and SDF status each add duties.','Switches on only the controls that apply, so the checklist stays relevant and the score is fair.','Entity name, a named Data Protection Lead and accountable executive, the divisions in scope, and the five applicability answers.'],
+ check:['Turns the Act and Rules into testable controls, each with the evidence an assessor would ask for.','Produces a weighted score and a ranked gap register that feeds the action plan directly.','An answer for each control, given with the process owner and based on evidence. Record the owner and where the evidence sits.'],
+ inventory:['Every other duty depends on knowing what personal data you hold, whose it is, why, where and for how long.','Drives notices, lawful basis, retention, breach assessment and rights responses.','One row per processing activity per division. Mark a row Confirmed only when its owner has reviewed it.'],
+ safeguards:['Failure to take reasonable security safeguards carries the highest penalty in the Act.','Records practical measures per system and the evidence that they operate, in plain terms rather than framework mapping.','Status and evidence for each measure, starting with systems that hold the most sensitive data.'],
+ tasks:['Gaps only close when someone owns them with a date.','One list of work, by workstream, that drives the roadmap and the overview.','An owner, start and due date for each task. Add gaps from Step 2 with one click.'],
+ roadmap:['Shows sequencing and slippage against the 13 May 2027 commencement at a glance.','Useful for management reporting and for spotting overloaded owners or late workstreams.','Nothing new; it is drawn from the action plan.'],
+ requests:['Individuals may request access, correction, erasure or nomination, withdraw consent or raise a grievance.','Tracks each request against a 30-day internal target and the 90-day outer limit, and gives evidence of handling.','Each request as received, its type, and the date closed.'],
+ documents:['The Act expects documented, demonstrable measures. Regulators and clients will ask to see them.','A single register of what exists, its status, owner and review date.','Owner, status and link for each document; add any your organisation needs.']};
+
+const SCOPE=[
+ ['children','Do you process personal data of children (under 18) or of persons with disabilities acting through a lawful guardian?','Includes student records, dependants’ details collected from employees, and consumer services open to minors.'],
+ ['processors','Do vendors or service providers process personal data on your behalf?','Payroll, HR software, cloud hosting, CRM, email marketing, call centres, background verification.'],
+ ['sdf','Have you been, or could you be, notified as a Significant Data Fiduciary?','Notified by the government based on volume and sensitivity of data, risk to individuals and national interest.'],
+ ['xborder','Is personal data stored in, or accessed from, outside India?','Overseas cloud regions, a foreign parent or group company, offshore support teams viewing records.'],
+ ['platform','Are you an e-commerce, online gaming or social media intermediary with a large user base in India?','The Third Schedule sets fixed erasure periods for inactive users of these classes.']];
+
+const D={gov:'Governance and accountability',map:'Inventory and lawful basis',notice:'Notice and consent',rights:'Rights and grievances',sec:'Security safeguards',breach:'Breach response',ret:'Retention and erasure',vend:'Processors and vendors',kids:'Children and guardians',sdf:'Significant Data Fiduciary',xb:'Cross-border transfer'};
+/* id, domain, weight, requirement, ref, evidence, why, example, action, scope, divisions, questions, workstream */
+const C=[
+ ['g1','gov',3,'A named person is accountable for data protection, appointed in writing, with authority and time to do it','S. 8(1), S. 8(9), Rule 9','Appointment letter; role description; published business contact for data protection queries','The Act holds the Data Fiduciary responsible regardless of what vendors do. Without a named owner, obligations fall between IT, HR and legal. Adding the role to an existing job without time or authority rarely works.','A Data Protection Lead reports to a director, has a budget line, and is published as the contact in every notice.','Appoint a Data Protection Lead in writing, name an accountable executive, and publish a business contact.','','Management, HR',['Who answers a data protection query today?','Is the role written into a job description with time allocated?','Who signs off decisions on data protection risk?'],'Governance'],
+ ['g2','gov',2,'A data protection policy is approved by management and staff are trained on it','S. 8(4)','Approved policy; training material; completion records','Technical and organisational measures must be appropriate and effective. A policy nobody has read does not meet that test.','Annual 30-minute training with a short assessment for all staff; role-based sessions for HR, sales and support.','Draft and approve the policy, then run training with completion tracking.','','Management, HR, all divisions',['When was the policy last approved?','What share of staff completed training this year?','Do new joiners receive it during induction?'],'Governance'],
+ ['m1','map',3,'An inventory records personal data: what, whose, why, where, who can access it and for how long','S. 8(1), S. 8(7)','Data inventory (Step 3), reviewed in the last twelve months','Every other obligation depends on knowing what you hold. Notices, retention, breach assessment and rights requests all start here.','The inventory shows recruitment CVs in three places: the careers mailbox, the applicant tracking system and a shared drive.','Complete Step 3 division by division, starting with HR, customers and marketing.','','All divisions',['Which systems, spreadsheets and mailboxes hold personal data?','Whose data is it: employees, candidates, customers, vendors, visitors?','Who can access it, and from where?'],'Inventory'],
+ ['m2','map',3,'Each processing purpose has a recorded lawful basis: consent, or a legitimate use listed in Section 7','S. 4, S. 7','Purpose register mapping each activity to consent or a clause of Section 7','Processing without consent is allowed only for the legitimate uses in Section 7, such as employment purposes or compliance with law. Everything else needs consent.','Payroll relies on employment purposes under Section 7; marketing emails rely on consent.','Record the basis for each inventory row; where none applies, stop the processing or obtain consent.','','HR, Sales and marketing, Finance',['For each activity, would it continue if the person said no?','Is any data reused for a purpose other than the one collected for?'],'Inventory'],
+ ['n1','notice',3,'Notices are given at or before collection, itemising data and purpose, in clear and plain language','S. 5, Rule 3','Current notices for each collection point: website, forms, apps, employee and candidate onboarding','The notice must stand alone, itemise the data and purpose, and explain how to withdraw consent, exercise rights and complain to the Board.','A job application form links to a one-page notice listing the fields collected, why, how long they are kept and whom to contact.','Draft notices for each collection point that meet Rule 3, and publish them before data is collected.','','HR, Sales and marketing, IT',['Where do we collect personal data directly?','Is a notice shown before or at that point?','Does it explain withdrawal, rights and the route to the Board?'],'Notice and consent'],
+ ['n2','notice',1,'Notices are available in English or an Eighth Schedule language where your audience needs it','S. 5(3)','Translated notices; language option','Individuals may ask for the notice in English or any of the 22 scheduled languages.','A consumer service in Gujarat offers the notice in Gujarati and Hindi as well as English.','Identify the languages your audience needs and publish translated notices.','','Sales and marketing',['Which languages do our customers or staff mainly use?'],'Notice and consent'],
+ ['n3','notice',3,'Consent is free, specific, informed, unconditional and unambiguous, given by a clear affirmative action','S. 6(1)','Screenshots of consent flows; no pre-ticked boxes; consent records with date and notice version','Bundled or pre-ticked consent is invalid, and consent for one purpose cannot be stretched to cover another. Consent cannot be a condition for a service that does not need the data.','Separate tick boxes for service updates and for marketing; the service works without the marketing box ticked.','Unbundle purposes, remove pre-ticked boxes and keep consent records.','','Sales and marketing, IT',['Is any consent pre-ticked or bundled with terms of service?','Can we show when and to which notice version each person consented?'],'Notice and consent'],
+ ['n4','notice',2,'Withdrawing consent is as easy as giving it, and processing then stops, including at processors','S. 6(4), S. 6(6)','Withdrawal mechanism; procedure to stop processing and inform processors','If giving consent took one click, withdrawing should too, and processors must also stop.','An unsubscribe link and a preferences page; the contact is removed from the CRM and email tool within 48 hours.','Build a withdrawal path of equal ease and a procedure to carry it through to processors.','','Sales and marketing, IT',['How does a person withdraw today, and how long does it take to take effect?'],'Notice and consent'],
+ ['r1','rights',3,'Individuals can request access, correction, completion, updating and erasure through a published channel','S. 11, S. 12, Rule 14','Published request channel; request register (Step 7); response templates','Rights apply to customers, employees and candidates alike. The means of making a request must be published on the website or app.','A web form and email address, with identity checks proportionate to the request.','Publish a request channel, set up the register in Step 7 and assign owners.','','IT, HR, Operations',['Where would a person send a request today?','Who would answer it, and how would we verify identity?'],'Rights'],
+ ['r2','rights',2,'Grievances are answered within the set period, with escalation to the Board explained','S. 13, Rule 14','Grievance procedure; response-time records','Individuals must use your grievance process before approaching the Board. Responses are due within a period not exceeding 90 days.','A 30-day internal target, tracked weekly, well inside the outer limit.','Write the grievance procedure with a response target and track it in Step 7.','','Operations, Management',['What is our internal target, and how do we track it?'],'Rights'],
+ ['r3','rights',1,'Individuals can nominate another person to exercise their rights on death or incapacity','S. 14','Nomination option in the rights process','A lesser-known right, but it must be possible.','The request form includes a nomination option.','Add a nomination option to the rights process.','','IT',['Does the request form allow a nomination?'],'Rights'],
+ ['s1','sec',3,'Reasonable security safeguards protect personal data: encryption or masking, access control, monitoring','S. 8(5), Rule 6','Safeguards register (Step 4); encryption settings; access review records','This carries the highest penalty in the Act, up to ₹250 crore, where a breach follows a failure of safeguards.','Laptops encrypted, MFA on email and HR systems, quarterly access reviews for systems holding personal data.','Complete Step 4 for each system in the inventory and close gaps, most sensitive data first.','','IT, DevOps',['Which systems hold the most sensitive personal data?','Is data encrypted at rest and in transit?','When were access rights last reviewed?'],'Security'],
+ ['s2','sec',2,'Access to personal data is logged, monitored and the logs retained for at least one year','Rule 6','Log configuration; retention settings; examples of review or alerts','Logs let you detect, investigate and prove what happened in a breach.','Cloud audit logs exported to a store kept for 13 months, with alerts on bulk downloads.','Enable and retain access logs for at least one year and assign review.','','IT, DevOps',['Which systems log access to personal data, and for how long are logs kept?'],'Security'],
+ ['s3','sec',2,'Backups and continuity measures protect availability and integrity of personal data','Rule 6','Backup schedule; restore test records','A breach includes loss of access to data, not only disclosure.','Nightly backups with a recorded quarterly restore test.','Set up backups for in-scope systems and test restores.','','IT, DevOps',['When did we last restore from backup successfully?'],'Security'],
+ ['b1','breach',3,'A breach procedure covers detection, assessment and intimation to the Board and each affected individual','S. 8(6), Rule 7','Approved procedure; notification templates; contact list','Every personal data breach must be reported to the Board and to each affected individual; there is no materiality threshold. A detailed report to the Board is due within 72 hours of becoming aware.','A playbook with named roles, a severity guide and pre-drafted notices in plain language.','Write the breach procedure with Rule 7 timelines and templates.','','IT, Management, Legal',['Who decides that an incident is a personal data breach?','Could we notify affected individuals within days?'],'Breach'],
+ ['b2','breach',2,'The breach procedure has been tested in the last twelve months','S. 8(5)','Tabletop exercise record with actions','Untested procedures fail under pressure, often at weekends.','A two-hour tabletop on a lost laptop holding payroll data, with actions tracked to closure.','Run a tabletop exercise and fix what it reveals.','','IT, Management',['When did we last rehearse a breach?'],'Breach'],
+ ['e1','ret',3,'Retention periods are defined for each purpose, and data is erased when the purpose is served or consent withdrawn','S. 8(7), Rule 8','Retention schedule; evidence of deletion','Keeping data “just in case” is not permitted once the purpose is served, unless another law requires retention.','Unsuccessful candidates’ CVs are deleted after twelve months unless they agree to stay in the talent pool.','Build a retention schedule from the inventory and automate deletion where possible.','','All divisions, Finance, HR',['Which laws require us to keep records, and for how long?','Is anything deleted automatically today?'],'Retention'],
+ ['e2','ret',2,'Individuals receive at least 48 hours’ notice before erasure for inactivity','Rule 8, Third Schedule','Notice template; erasure job records','For listed platforms, erasure after the set inactivity period must be preceded by notice.','An automated email two days before deletion, with a link to keep the account.','Set up the inactivity warning and erasure process.','platform','IT, Product',['Do we track user inactivity today?'],'Retention'],
+ ['v1','vend',3,'Processors are engaged only under a valid contract with data protection terms','S. 8(2)','Contracts or addenda covering purpose, security, breach notice, sub-processing, return or deletion','You remain responsible for what your processors do with the data.','A standard data processing addendum signed by every vendor handling employee or customer data.','List processors from the inventory and put compliant terms in place, highest risk first.','processors','Procurement, Legal, IT',['Which vendors touch personal data?','Do their contracts cover security, breach notice and deletion?'],'Vendors'],
+ ['v2','vend',2,'Processors are assessed for security before onboarding and reviewed periodically','S. 8(5)','Due diligence records; review schedule','A contract without checks gives false comfort.','A short security questionnaire at onboarding and an annual review for critical vendors.','Introduce due diligence proportionate to risk.','processors','Procurement, IT',['Which vendors were assessed before onboarding?'],'Vendors'],
+ ['k1','kids',3,'Verifiable consent is obtained from a parent or lawful guardian before processing a child’s data','S. 9(1), Rule 10','Age-gating and parental verification flow; records','Consent from the child alone is not valid, and verification must be reliable.','An education app verifies the parent through an existing verified account or a government-issued token before enrolment.','Design age-gating and verifiable parental consent.','children','Product, IT',['How do we know a user’s age?','How do we verify the parent?'],'Children'],
+ ['k2','kids',3,'No tracking, behavioural monitoring or targeted advertising directed at children','S. 9(3)','Analytics and advertising configuration for child users','An absolute restriction, subject only to notified exemptions.','Ad and analytics tags are disabled for accounts flagged as under 18.','Switch off tracking and targeted advertising for child users.','children','Sales and marketing, IT',['Which analytics or ad tools run where children may be users?'],'Children'],
+ ['f1','sdf',3,'A Data Protection Officer based in India is appointed and reports to the board','S. 10(2)(a)','Appointment letter; published contact','Mandatory for Significant Data Fiduciaries, and distinct from a general data protection contact.','A DPO based in India reports to the board’s risk committee.','Appoint an India-based DPO and publish the contact.','sdf','Management',['Is the DPO based in India and reporting to the board?'],'Governance'],
+ ['f2','sdf',3,'Data protection impact assessments and an annual independent data audit are carried out','S. 10(2)(b)-(c), Rule 13','DPIA reports; audit report; board minutes','Significant Data Fiduciaries must assess and audit annually and act on the findings.','An annual audit by an independent auditor, with findings presented to the board.','Plan the DPIA and annual audit cycle.','sdf','Management, IT',['When is the first independent audit due?'],'Governance'],
+ ['x1','xb',2,'Cross-border transfers and overseas access are mapped and checked against government restrictions and sector rules','S. 16, Rule 15','Transfer map; check of notified restrictions; contracts','Transfers are permitted unless the government restricts a country, but sector regulators may impose stricter rules. Remote access from abroad counts.','A transfer map shows HR data in an overseas cloud region and read access by a group company abroad.','Map transfers and access from abroad, and monitor notifications and sector rules.','xborder','IT, HR, Management',['Who outside India can see our personal data, and in which systems?'],'Vendors']];
+const W={3:'High',2:'Medium',1:'Low'};
+const WS=['Governance','Inventory','Notice and consent','Rights','Security','Breach','Retention','Vendors','Children','Training'];
+
+const TABLES={
+ inventory:{cols:[['activity','Processing activity','w'],['division','Division','div'],['subjects','Whose data'],['data','Data items','w'],['purpose','Purpose','w'],['basis','Lawful basis',['Consent','S. 7 legitimate use','To confirm']],['system','System or location'],['access','Who has access'],['abroad','Accessed from abroad',['No','Yes','Unsure']],['retention','Retention'],['status','Status',['Draft','Confirmed']]],filter:'status',
+  seed:[['Payroll and salary','HR','Employees','Name, PAN, bank account, salary, attendance','Pay salaries and statutory deductions','S. 7 legitimate use','HRMS or payroll software','HR, Finance','Unsure','8 years after exit (tax law)','Draft'],
+   ['Recruitment','HR','Candidates','CV, contact details, education, employment history','Assess applicants','Consent','Careers mailbox, applicant tracking system','HR, hiring managers','No','12 months after decision','Draft'],
+   ['Customer and prospect contacts','Sales and marketing','Client contacts','Name, work email, phone, role','Manage relationships and send updates','To confirm','CRM','Sales','Unsure','To confirm','Draft'],
+   ['Website enquiries','Sales and marketing','Visitors','Name, email, phone, message','Respond to enquiries','Consent','Website form, email','Sales','No','To confirm','Draft'],
+   ['Visitor register and CCTV','Admin','Visitors, employees','Name, phone, image','Premises security','S. 7 legitimate use','Register, CCTV recorder','Admin, security vendor','No','30 days (CCTV)','Draft']]},
+ safeguards:{cols:[['measure','Measure','w'],['applies','Applies to'],['owner','Owner','div'],['status','Status',['Not started','In progress','In place']],['evidence','Evidence','w'],['review','Next review','date']],filter:'status',
+  seed:[['Multi-factor authentication on email, HR, finance and admin consoles','All staff accounts','IT','Not started','',''],['Full-disk encryption on laptops and desktops','Endpoints','IT','Not started','',''],['Quarterly access review for systems holding personal data','HRMS, CRM, file shares','IT','Not started','',''],['Access logs enabled and retained for at least one year','In-scope systems','IT','Not started','',''],['Backups with tested restore','In-scope systems','IT','Not started','',''],['Secure disposal of devices and paper records','All sites','Admin','Not started','',''],['Role-based data protection training','All staff','HR','Not started','',''],['Vendor security check before onboarding','New processors','Procurement','Not started','','']]},
+ tasks:{cols:[['task','Task','w'],['ws','Workstream',WS],['owner','Owner','div'],['start','Start','date'],['due','Due','date'],['status','Status',['Not started','In progress','Done','Blocked']]],filter:'status',
+  seed:[['Appoint Data Protection Lead and accountable executive in writing','Governance','Management','2027-01-05','2027-01-20','Not started'],['Approve data protection policy','Governance','Management','2027-01-20','2027-02-15','Not started'],['Complete data inventory with division owners','Inventory','All divisions','2027-01-15','2027-02-28','Not started'],['Record lawful basis for each processing activity','Inventory','Data Protection Lead','2027-02-15','2027-03-10','Not started'],['Draft and publish notices for each collection point','Notice and consent','Data Protection Lead','2027-03-01','2027-04-10','Not started'],['Fix consent flows and start consent records','Notice and consent','IT','2027-03-10','2027-04-20','Not started'],['Publish rights and grievance channel; set up register','Rights','Operations','2027-03-15','2027-04-15','Not started'],['Close P1 security safeguard gaps','Security','IT','2027-01-20','2027-04-15','Not started'],['Write breach procedure with Rule 7 timelines','Breach','IT','2027-02-15','2027-03-20','Not started'],['Run breach tabletop exercise','Breach','Management','2027-04-01','2027-04-25','Not started'],['Approve retention schedule and start deletion','Retention','Data Protection Lead','2027-03-01','2027-04-30','Not started'],['Sign data processing terms with processors','Vendors','Procurement','2027-02-01','2027-04-30','Not started'],['Train all staff','Training','HR','2027-04-01','2027-05-06','Not started']]},
+ requests:{cols:[['received','Received','date'],['requester','Requester',['Customer','Employee','Candidate','Other']],['type','Request',['Access','Correction','Erasure','Withdraw consent','Nomination','Grievance']],['summary','Summary','w'],['owner','Owner','div'],['status','Status',['Open','Closed']],['closed','Closed on','date'],['_days','Days','calc']],filter:'status',seed:[]},
+ documents:{cols:[['doc','Document','w'],['owner','Owner','div'],['status','Status',['Not started','Draft','Under review','Approved']],['version','Version'],['review','Next review','date'],['link','Link or location','w']],filter:'status',
+  seed:[['Scope and applicability memo','Data Protection Lead'],['Data protection policy','Data Protection Lead'],['Privacy notice: website and customers','Sales and marketing'],['Privacy notice: employees','HR'],['Privacy notice: candidates','HR'],['Consent records procedure','IT'],['Rights and grievance procedure','Operations'],['Personal data breach procedure','IT'],['Retention schedule','Data Protection Lead'],['Data processing terms for vendors','Procurement'],['Roles and appointment letters','Management'],['Training material and records','HR']].map(([d,o])=>[d,o,'Not started','','',''])}};
+
+const KEY='dpdp-workbench-v1';
+const blank=()=>({org:{divisions:'Management, HR, Finance, IT, DevOps, Sales and marketing, Operations, Admin, Procurement, Legal'},scope:{},a:{},n:{},o:{},step:'overview',filters:{},
+ t:Object.fromEntries(Object.entries(TABLES).map(([k,T])=>[k,T.seed.map(r=>Object.fromEntries([['id',uid()],...T.cols.map((c,i)=>[c[0],r[i]??''])]))]))});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.t)S=blank();
+let timer;const save=()=>{clearTimeout(timer);timer=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},200)};
+const applies=c=>!c[9]||S.scope[c[9]]==='yes';
+const divs=()=>(S.org.divisions||'').split(',').map(s=>s.trim()).filter(Boolean);
+
+/* ---------- rail and navigation ---------- */
+function stepStatus(k){
+ const r=S.t;
+ if(k==='scope'){const n=SCOPE.filter(q=>S.scope[q[0]]).length;return [n===SCOPE.length&&!!S.org.entity,`${n}/${SCOPE.length}`];}
+ if(k==='check'){const ap=C.filter(applies),n=ap.filter(c=>S.a[c[0]]).length;return [n===ap.length,`${n}/${ap.length}`];}
+ if(k==='inventory'){const n=r.inventory.filter(x=>x.status==='Confirmed').length;return [r.inventory.length&&n===r.inventory.length,`${n}/${r.inventory.length}`];}
+ if(k==='safeguards'){const n=r.safeguards.filter(x=>x.status==='In place').length;return [r.safeguards.length&&n===r.safeguards.length,`${n}/${r.safeguards.length}`];}
+ if(k==='tasks'){const n=r.tasks.filter(x=>x.status==='Done').length;return [r.tasks.length&&n===r.tasks.length,`${n}/${r.tasks.length}`];}
+ if(k==='requests'){const n=r.requests.filter(x=>x.status!=='Closed').length;return [false,n?`${n} open`:''];}
+ if(k==='documents'){const n=r.documents.filter(x=>x.status==='Approved').length;return [r.documents.length&&n===r.documents.length,`${n}/${r.documents.length}`];}
+ return [false,''];
+}
+function rail(){
+ $('#rail').innerHTML=STEPS.map(([k,t],i)=>{const [d,st]=stepStatus(k);return `<button type="button" data-step="${k}" class="${d?'done':''}" ${S.step===k?'aria-current="step"':''}><span class="n">${i?(d?'✓':i):'◎'}</span><span>${t}</span><span class="st">${st}</span></button>`}).join('');
+}
+function go(k){
+ S.step=k;save();$$('.view').forEach(v=>v.hidden=v.id!=='v-'+k);
+ const i=STEPS.findIndex(s=>s[0]===k);$('#prevBtn').style.visibility=i===0?'hidden':'visible';$('#nextBtn').hidden=i===STEPS.length-1;
+ $('#nextBtn').textContent=i===0?'Start with Step 1 →':`Next: ${STEPS[i+1]?.[1]} →`;
+ if(k==='roadmap')roadmap();if(k==='overview')overview();if(k==='check')gaps();
+ rail();history.replaceState(null,'','#'+k);scrollTo({top:0});
+}
+$('#rail').onclick=e=>{const b=e.target.closest('[data-step]');if(b)go(b.dataset.step)};
+$('#prevBtn').onclick=()=>{const i=STEPS.findIndex(s=>s[0]===S.step);go(STEPS[i-1][0])};
+$('#nextBtn').onclick=()=>{const i=STEPS.findIndex(s=>s[0]===S.step);go(STEPS[i+1][0])};
+$$('[data-why]').forEach(el=>{const w=WHY[el.dataset.why];el.innerHTML=`<div><b>Why this step</b>${w[0]}</div><div><b>How it helps</b>${w[1]}</div><div><b>Inputs needed</b>${w[2]}</div>`});
+
+/* ---------- scope ---------- */
+const seg=(label,opts,val)=>`<div class="seg" role="group" aria-label="${esc(label)}">${opts.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${val===v}">${t}</button>`).join('')}</div>`;
+$$('[data-org]').forEach(el=>{el.value=S.org[el.dataset.org]||'';el.oninput=()=>{S.org[el.dataset.org]=el.value;save();rail();if(el.dataset.org==='divisions')dl();}});
+$('#scopeQs').innerHTML=SCOPE.map(([k,q,h])=>`<div class="q" data-s="${k}"><div>${q}<small>${h}</small></div>${seg(q,[['yes','Yes'],['no','No']],S.scope[k])}</div>`).join('');
+
+/* ---------- checklist ---------- */
 const byDom=Object.keys(D).map(d=>[d,C.filter(c=>c[1]===d)]);
-$('#controls').innerHTML=byDom.map(([d,cs],i)=>`<div class="domain" data-d="${d}"><h2>${i+2}. ${D[d]} <span data-dc="${d}"></span></h2>${cs.map(c=>`
+$('#controls').innerHTML=byDom.map(([d,cs])=>`<div class="domain" data-d="${d}"><h2>${D[d]} <span data-dc="${d}"></span></h2>${cs.map(c=>`
 <div class="ctl" data-c="${c[0]}" data-a="${S.a[c[0]]||''}">
  <div class="head"><div><h3>${esc(c[3])}</h3><div class="ref">${esc(c[4])}</div></div>${seg(c[3],[['yes','Yes'],['partial','Partial'],['no','No'],['na','N/A']],S.a[c[0]])}</div>
- <div class="tags"><span class="tag${c[2]===3?' h':''}">Weight: ${W[c[2]]}</span></div>
- <div class="ev"><b>Evidence to show:</b> ${esc(c[5])}</div>
- <details><summary>Why it matters, with an example</summary><div><p>${esc(c[6])}</p><p><b>Example:</b> ${esc(c[7])}</p></div></details>
+ <div class="tags"><span class="tag">Weight: ${W[c[2]]} (${c[2]})</span><span class="tag">Ask: ${esc(c[10])}</span></div>
+ <div class="ev"><b>Evidence expected:</b> ${esc(c[5])}</div>
+ <details><summary>Why it matters, an example, and questions to ask</summary><div><p>${esc(c[6])}</p><p><b>Example:</b> ${esc(c[7])}</p><b style="font-size:14px">Questions to ask the owner</b><ul>${c[11].map(q=>`<li>${esc(q)}</li>`).join('')}</ul></div></details>
  <div class="act"><b>Recommended action:</b> ${esc(c[8])}</div>
- <textarea aria-label="Notes, owner or evidence location" placeholder="Notes: owner, evidence location, next step">${esc(S.n[c[0]]||'')}</textarea>
+ <div class="ctlf"><input list="divList" data-own="${c[0]}" placeholder="Owner" value="${esc(S.o[c[0]]||'')}" aria-label="Owner"><textarea data-note="${c[0]}" placeholder="Notes: evidence location, what is missing" aria-label="Notes">${esc(S.n[c[0]]||'')}</textarea></div>
 </div>`).join('')}</div>`).join('');
+const CF=[['all','All'],['open','Unanswered'],['gaps','No or Partial'],['yes','Yes']];
+function ctlFilter(){const f=S.filters.ctl||'all';$('#ctlFilter').innerHTML=CF.map(([v,t])=>`<button type="button" class="chip" data-cf="${v}" aria-pressed="${f===v}">${t}</button>`).join('');
+ for(const c of C){const a=S.a[c[0]];const show=f==='all'||(f==='open'&&!a)||(f==='gaps'&&(a==='no'||a==='partial'))||(f==='yes'&&a==='yes');$(`[data-c="${c[0]}"]`).hidden=!show;}}
+$('#ctlFilter').onclick=e=>{const b=e.target.closest('[data-cf]');if(b){S.filters.ctl=b.dataset.cf;save();ctlFilter();}};
 
-function calc(){
+function score(){
  let tot=0,got=0,ans=0,app=0;const dom={};
- for(const c of C){const el=$(`[data-c="${c[0]}"]`),on=applies(c);el.classList.toggle('off',!on);if(!on)continue;
-  const a=S.a[c[0]];if(a==='na')continue;app++;if(a)ans++;tot+=c[2];const g=a==='yes'?c[2]:a==='partial'?c[2]/2:0;got+=g;
-  (dom[c[1]]??=[0,0]);dom[c[1]][0]+=c[2];dom[c[1]][1]+=g;}
- for(const [d,cs] of byDom){const vis=cs.some(applies);$(`[data-d="${d}"]`).classList.toggle('off',!vis);const n=cs.filter(c=>applies(c)&&S.a[c[0]]).length,m=cs.filter(applies).length;$(`[data-dc="${d}"]`).textContent=`${n} of ${m} answered`;}
- const p=tot?Math.round(got*100/tot):0;$('#pct').textContent=p+'%';
- $('#bandTxt').textContent=!ans?'Not started':p>=85?'Largely ready':p>=60?'Progressing, gaps remain':p>=35?'Early stage':'Significant gaps';
- $('#answered').textContent=`${ans} of ${app} applicable controls answered`;
- $('#domBars').innerHTML=Object.entries(dom).map(([d,[t,g]])=>`<div class="dom"><span>${D[d]}</span><div class="track"><i style="width:${t?g*100/t:0}%"></i></div><b>${t?Math.round(g*100/t):0}%</b></div>`).join('');
- gaps();
+ for(const c of C){const on=applies(c);$(`[data-c="${c[0]}"]`).classList.toggle('off',!on);if(!on)continue;
+  const a=S.a[c[0]];if(a==='na')continue;app++;if(a)ans++;tot+=c[2];const g=a==='yes'?c[2]:a==='partial'?c[2]/2:0;got+=g;(dom[c[1]]??=[0,0]);dom[c[1]][0]+=c[2];dom[c[1]][1]+=g;}
+ for(const [d,cs] of byDom){$(`[data-d="${d}"]`).classList.toggle('off',!cs.some(applies));const m=cs.filter(applies);$(`[data-dc="${d}"]`).textContent=`${m.filter(c=>S.a[c[0]]).length} of ${m.length} answered`;}
+ return {p:tot?Math.round(got*100/tot):0,ans,app,dom};
 }
-function rows(){
+function gapList(){
  const out=[];for(const c of C){if(!applies(c))continue;const a=S.a[c[0]];if(a==='yes'||a==='na')continue;
   const pr=!a?'Open':c[2]===3&&a==='no'?'P1':(c[2]===3&&a==='partial')||(c[2]===2&&a==='no')?'P2':'P3';
-  out.push({pr,c,a:a==='no'?'Not in place':a==='partial'?'Partly in place':'Not answered'});}
+  out.push({pr,c,st:a==='no'?'Not in place':a==='partial'?'Partly in place':'Not answered'});}
  const o={P1:1,P2:2,P3:3,Open:4};return out.sort((x,y)=>o[x.pr]-o[y.pr]||y.c[2]-x.c[2]);
 }
+const inPlan=c=>S.t.tasks.some(t=>t.src===c[0]);
+function addTask(c){if(inPlan(c))return false;const s=today(),due=new Date(Math.min(new Date(s).getTime()+45*864e5,new Date(DEADLINE).getTime()-7*864e5)).toISOString().slice(0,10);
+ S.t.tasks.push({id:uid(),src:c[0],task:c[8],ws:c[12],owner:S.o[c[0]]||'',start:s,due:due<s?s:due,status:'Not started'});return true;}
 function gaps(){
- const r=rows(),n=k=>r.filter(x=>x.pr===k).length;
- $('#gapSum').textContent=r.length?`${n('P1')} P1, ${n('P2')} P2 and ${n('P3')} P3 gaps; ${n('Open')} controls not yet answered.`:'No open gaps recorded. Check that every applicable control has been answered on evidence.';
- $('#gapRows').innerHTML=r.map(x=>`<tr><td class="p ${x.pr==='Open'?'p3':x.pr.toLowerCase()}">${x.pr}</td><td>${esc(x.c[3])}${S.n[x.c[0]]?`<div class="meta">${esc(S.n[x.c[0]])}</div>`:''}</td><td>${x.a}</td><td>${esc(x.c[4])}</td><td>${esc(x.c[8])}</td></tr>`).join('')||'<tr><td colspan="5">Nothing open.</td></tr>';
+ const r=gapList(),n=k=>r.filter(x=>x.pr===k).length;
+ $('#gapSum').textContent=r.length?`${n('P1')} P1, ${n('P2')} P2 and ${n('P3')} P3 gaps; ${n('Open')} applicable controls not yet answered. P1: high-weight obligation not in place. P2: high-weight partly in place, or medium-weight not in place. P3: the rest.`:'No open gaps. Check that every applicable control was answered on evidence.';
+ $('#gapRows').innerHTML=r.map(x=>`<tr><td class="p ${x.pr==='Open'?'p3':x.pr.toLowerCase()}">${x.pr}</td><td>${esc(x.c[3])}</td><td>${x.st}</td><td>${esc(S.o[x.c[0]]||'')}</td><td>${esc(x.c[4])}</td><td>${esc(x.c[8])}</td><td>${x.pr==='Open'?'':inPlan(x.c)?'<span style="color:var(--mute);font-size:13px">In plan</span>':`<button class="btn sm" data-addgap="${x.c[0]}" type="button">Add to plan</button>`}</td></tr>`).join('')||'<tr><td colspan="7">Nothing open.</td></tr>';
 }
-const table=sep=>{const q=v=>sep===','?`"${String(v).replace(/"/g,'""')}"`:String(v).replace(/[\t\n]/g,' ');return [['Priority','Control','Status','Reference','Recommended action','Notes','Owner','Target date'],...rows().map(x=>[x.pr,x.c[3],x.a,x.c[4],x.c[8],S.n[x.c[0]]||'','',''])].map(r=>r.map(q).join(sep)).join('\n');};
-$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(table('\t'));$('#copied').textContent='Copied. Paste into Excel.'}catch(e){$('#copied').textContent='Copy was blocked; use Download CSV.'}};
-$('#csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+table(',')],{type:'text/csv'}));a.download='dpdp-gap-report.csv';a.click();};
-document.addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;const v=b.dataset.v;
+$('#gapRows').onclick=e=>{const b=e.target.closest('[data-addgap]');if(!b)return;addTask(C.find(c=>c[0]===b.dataset.addgap));save();gaps();renderTable('tasks');rail();};
+$('#gapAll').onclick=()=>{let n=0;for(const x of gapList())if(x.pr==='P1'&&addTask(x.c))n++;save();gaps();renderTable('tasks');rail();$('#gapMsg').textContent=n?`${n} added to the action plan.`:'No new P1 gaps to add.';};
+const gapTable=sep=>{const q=v=>sep===','?`"${String(v).replace(/"/g,'""')}"`:String(v).replace(/[\t\n]/g,' ');return [['Priority','Control','Status','Owner','Reference','Recommended action','Notes'],...gapList().map(x=>[x.pr,x.c[3],x.st,S.o[x.c[0]]||'',x.c[4],x.c[8],S.n[x.c[0]]||''])].map(r=>r.map(q).join(sep)).join('\n');};
+$('#gapCopy').onclick=async()=>{try{await navigator.clipboard.writeText(gapTable('\t'));$('#gapMsg').textContent='Copied. Paste into Excel.'}catch(e){$('#gapMsg').textContent='Copy was blocked; use Download CSV.'}};
+$('#gapCsv').onclick=()=>download('dpdp-gap-register.csv',gapTable(','));
+
+/* ---------- editable tables ---------- */
+function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/csv'}));a.download=name;a.click();}
+function dl(){let d=$('#divList');if(!d){d=document.createElement('datalist');d.id='divList';document.body.append(d);}d.innerHTML=[...divs(),'Data Protection Lead','All divisions'].map(x=>`<option value="${esc(x)}">`).join('');}
+const reqDays=r=>r.received?days(r.received,r.status==='Closed'&&r.closed?r.closed:today()):'';
+function cell(k,r,c){const [key,,type]=c,v=r[key]??'';
+ if(type==='calc'){const n=reqDays(r);return `<td>${n===''?'':`<span class="${n>30&&r.status!=='Closed'?'red':''}">${n}</span>${r.status!=='Closed'?`<div style="font-size:12px;color:var(--mute)">${n>90?'Past 90-day limit':n>30?'Past 30-day target':(30-n)+' to target'}</div>`:''}`}</td>`;}
+ if(Array.isArray(type))return `<td><select data-k="${key}">${(type.includes(v)||!v?type:[v,...type]).map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select></td>`;
+ if(type==='date')return `<td><input type="date" data-k="${key}" value="${esc(v)}"></td>`;
+ if(type==='div')return `<td><input list="divList" data-k="${key}" value="${esc(v)}"></td>`;
+ if(type==='w')return `<td class="w"><textarea rows="1" data-k="${key}">${esc(v)}</textarea></td>`;
+ return `<td><input data-k="${key}" value="${esc(v)}"></td>`;}
+function renderTable(k){
+ const T=TABLES[k],el=$(`[data-table="${k}"]`),opts=T.cols.find(c=>c[0]===T.filter)[2],f=S.filters[k]||'All',q=(S.filters[k+'q']||'').toLowerCase(),td=today();
+ const rows=S.t[k].filter(r=>(f==='All'||r[T.filter]===f)&&(!q||T.cols.some(c=>String(r[c[0]]??'').toLowerCase().includes(q))));
+ const count=o=>S.t[k].filter(r=>r[T.filter]===o).length;
+ el.innerHTML=`<div class="row"><div class="chips">${['All',...opts].map(o=>`<button type="button" class="chip" data-f="${esc(o)}" aria-pressed="${f===o}">${esc(o)} ${o==='All'?S.t[k].length:count(o)}</button>`).join('')}</div>
+ <input type="search" data-q placeholder="Search" value="${esc(S.filters[k+'q']||'')}" style="max-width:220px;margin-left:auto" aria-label="Search this table">
+ <button class="btn main sm" type="button" data-add>Add row</button><button class="btn sm" type="button" data-csv>Download CSV</button></div>
+ <div class="tw"><table><thead><tr>${T.cols.map(c=>`<th>${c[1]}</th>`).join('')}<th></th></tr></thead><tbody>${rows.map(r=>{
+  const od=k==='tasks'&&r.status!=='Done'&&r.due&&r.due<td;
+  return `<tr data-id="${r.id}" class="${od?'overdue':''}">${T.cols.map(c=>cell(k,r,c)).join('')}<td><button class="del" type="button" data-del title="Remove row" aria-label="Remove row">×</button></td></tr>`}).join('')||`<tr><td colspan="${T.cols.length+1}" style="color:var(--mute)">No rows${f!=='All'||q?' match the filter':''}. Use “Add row”.</td></tr>`}</tbody></table></div>`;
+}
+document.addEventListener('click',e=>{
+ const tb=e.target.closest('[data-table]');
+ if(tb){const k=tb.dataset.table,T=TABLES[k];
+  const fb=e.target.closest('[data-f]');if(fb){S.filters[k]=fb.dataset.f;save();renderTable(k);return;}
+  if(e.target.closest('[data-add]')){S.t[k].unshift(Object.fromEntries([['id',uid()],...T.cols.filter(c=>c[2]!=='calc').map(c=>[c[0],Array.isArray(c[2])?c[2][0]:c[0]==='received'||c[0]==='start'?today():''])]));S.filters[k]='All';S.filters[k+'q']='';save();renderTable(k);rail();return;}
+  if(e.target.closest('[data-del]')){const id=e.target.closest('tr').dataset.id;if(confirm('Remove this row?')){S.t[k]=S.t[k].filter(r=>r.id!==id);save();renderTable(k);rail();}return;}
+  if(e.target.closest('[data-csv]')){const cols=T.cols;download(`dpdp-${k}.csv`,[cols.map(c=>c[1]),...S.t[k].map(r=>cols.map(c=>c[2]==='calc'?reqDays(r):r[c[0]]??''))].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n'));return;}
+ }
+ const b=e.target.closest('.seg button');if(!b)return;const v=b.dataset.v;
  const sc=b.closest('[data-s]'),ct=b.closest('[data-c]');
  if(sc){const k=sc.dataset.s;S.scope[k]=S.scope[k]===v?undefined:v;sc.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===S.scope[k]));}
  if(ct){const k=ct.dataset.c;S.a[k]=S.a[k]===v?undefined:v;ct.dataset.a=S.a[k]||'';ct.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===S.a[k]));}
- save();calc();});
-document.addEventListener('input',e=>{const ct=e.target.closest('[data-c]');if(ct&&e.target.tagName==='TEXTAREA'){S.n[ct.dataset.c]=e.target.value;save();}});
-$('#reset').onclick=()=>{if(confirm('Clear all answers and notes saved in this browser?')){S={scope:{},a:{},n:{}};save();location.reload();}};
-const tabs=[...document.querySelectorAll('nav.tabs button')];
-const go=t=>{document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==t);tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));if(t==='gaps')gaps();scrollTo(0,0);history.replaceState(null,'','#'+t);};
-tabs.forEach(b=>b.onclick=()=>go(b.dataset.t));
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
-const h=location.hash.slice(1);if(['check','gaps','law'].includes(h))go(h);
-calc();
-const root=document.documentElement,tb=$('#themeBtn');
-const paint=()=>{tb.textContent=root.dataset.theme==='dark'?'Light':'Dark'};paint();
-tb.onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('dpdp-theme',root.dataset.theme)}catch(e){}paint();};
+ save();score();gaps();ctlFilter();rail();
+});
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.dataset.note){S.n[t.dataset.note]=t.value;save();return;}
+ if(t.dataset.own){S.o[t.dataset.own]=t.value;save();return;}
+ const tb=t.closest('[data-table]');if(!tb)return;const k=tb.dataset.table;
+ if(t.hasAttribute('data-q')){S.filters[k+'q']=t.value;save();const pos=t.selectionStart;renderTable(k);const n=$(`[data-table="${k}"] [data-q]`);n.focus();n.setSelectionRange(pos,pos);return;}
+ const tr=t.closest('tr'),r=S.t[k].find(x=>x.id===tr?.dataset.id);if(!r||!t.dataset.k)return;r[t.dataset.k]=t.value;
+ if(k==='requests'&&t.dataset.k==='status'&&t.value==='Closed'&&!r.closed)r.closed=today();
+ save();rail();
+});
+document.addEventListener('change',e=>{const tb=e.target.closest('[data-table]');if(tb&&(e.target.tagName==='SELECT'||e.target.type==='date'))renderTable(tb.dataset.table);});
+
+/* ---------- overview ---------- */
+function overview(){
+ const s=score(),gl=gapList(),t=S.t.tasks,td=today();
+ $('#pct').textContent=s.p+'%';$('#meter').style.width=s.p+'%';
+ $('#band').textContent=!s.ans?'Not started':s.p>=85?'Largely ready':s.p>=60?'Progressing, gaps remain':s.p>=35?'Early stage':'Significant gaps';
+ $('#answered').textContent=`${s.ans} of ${s.app} applicable controls answered`;
+ $('#domBars').innerHTML=Object.entries(s.dom).map(([d,[tt,g]])=>`<div class="dom"><span>${D[d]}</span><div class="track"><i style="width:${tt?g*100/tt:0}%"></i></div><b>${tt?Math.round(g*100/tt):0}%</b></div>`).join('');
+ const p1=gl.filter(x=>x.pr==='P1').length,od=t.filter(x=>x.status!=='Done'&&x.due&&x.due<td).length,inv=S.t.inventory,openR=S.t.requests.filter(x=>x.status!=='Closed').length,dd=days(td,DEADLINE);
+ $('#figs').innerHTML=[[p1,'P1 gaps',p1>0],[`${t.filter(x=>x.status==='Done').length}/${t.length}`,'tasks done'],[od,'tasks overdue',od>0],[`${inv.filter(x=>x.status==='Confirmed').length}/${inv.length}`,'inventory rows confirmed'],[openR,'open rights requests'],[dd>0?dd:0,'days to 13 May 2027',dd<60]].map(([b,s,al])=>`<div class="fig ${al?'alarm':''}"><b>${b}</b><span>${s}</span></div>`).join('');
+ const nx=t.filter(x=>x.status!=='Done'&&x.due).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,6);
+ $('#nextTasks').innerHTML=nx.map(x=>`<li><span>${esc(x.task)}<br><small style="white-space:normal">${esc(x.owner||'No owner')} · ${esc(x.ws)}</small></span><small class="${x.due<td?'red':''}">${new Date(x.due).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</small></li>`).join('')||'<li>No open tasks with due dates.</li>';
+}
+
+/* ---------- roadmap ---------- */
+function roadmap(){
+ const t=S.t.tasks.filter(x=>x.start||x.due),td=today();
+ if(!t.length){$('#roadmap').innerHTML='<p style="padding:10px">Add tasks with dates in Step 5 to draw the roadmap.</p>';return;}
+ const ds=t.flatMap(x=>[x.start,x.due]).filter(Boolean).concat([td,DEADLINE]);
+ const min=new Date(ds.reduce((a,b)=>a<b?a:b)),max=new Date(ds.reduce((a,b)=>a>b?a:b));min.setDate(1);max.setMonth(max.getMonth()+1,1);
+ const lanes=WS.filter(w=>t.some(x=>x.ws===w)),L=170,Wd=1000,H=44,top=60,X=d=>L+(new Date(d)-min)/(max-min)*(Wd-L-10),h=top+lanes.length*H+10;
+ const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+ const col={ink:css('--ink'),mute:css('--mute'),line:css('--line'),ok:css('--ok'),part:css('--part'),red:css('--red'),fill:css('--fill')};
+ let g='';for(let m=new Date(min);m<max;m.setMonth(m.getMonth()+1)){const x=X(m);g+=`<line x1="${x}" x2="${x}" y1="${top-6}" y2="${h}" stroke="${col.line}"/><text x="${x+4}" y="${top-10}" font-size="12" fill="${col.mute}">${m.toLocaleDateString('en-IN',{month:'short',year:'2-digit'})}</text>`;}
+ lanes.forEach((w,i)=>{const y=top+i*H;g+=`<rect x="0" y="${y}" width="${Wd}" height="${H}" fill="${i%2?'transparent':col.fill}"/><text x="8" y="${y+H/2+4}" font-size="13" font-weight="600" fill="${col.ink}">${esc(w)}</text>`;
+  t.filter(x=>x.ws===w).forEach((x,j)=>{const s=x.start||x.due,e=x.due||x.start,od=x.status!=='Done'&&x.due&&x.due<td,c=od||x.status==='Blocked'?col.red:x.status==='Done'?col.ok:x.status==='In progress'?col.part:col.mute;
+   const yy=y+10+(j%3)*11;g+=`<g><title>${esc(x.task)} · ${esc(x.owner||'')} · ${s} to ${e} · ${x.status}${od?' · overdue':''}</title><line x1="${X(s)}" x2="${Math.max(X(e),X(s)+4)}" y1="${yy}" y2="${yy}" stroke="${c}" stroke-width="6" stroke-linecap="round"/><circle cx="${X(e)}" cy="${yy}" r="5" fill="${c}"/></g>`;});});
+ const mk=(d,lab,c,dash,anchor)=>`<line x1="${X(d)}" x2="${X(d)}" y1="${top-30}" y2="${h}" stroke="${c}" stroke-width="2" ${dash?'stroke-dasharray="5 4"':''}/><text x="${X(d)+(anchor==='end'?-5:5)}" y="${top-34}" font-size="12" font-weight="700" fill="${c}" text-anchor="${anchor||'start'}">${lab}</text>`;
+ g+=mk(td,'Today',col.ink,true)+mk(DEADLINE,'13 May 2027: obligations apply',col.red,false,'end');
+ $('#roadmap').innerHTML=`<svg viewBox="0 0 ${Wd} ${h}" role="img" aria-label="Roadmap of tasks by workstream against the 13 May 2027 deadline">${g}</svg>`;
+}
+
+/* ---------- backup, reset, theme ---------- */
+$('#exportBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download=`dpdp-workbench-backup-${today()}.json`;a.click();};
+$('#importIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.t||!d.a)throw 0;if(confirm('Replace everything in this browser with the backup?')){localStorage.setItem(KEY,JSON.stringify(d));location.reload();}}catch(x){alert('That file is not a workbench backup.');}};
+$('#resetAll').onclick=()=>{if(confirm('Delete all your answers, tables and notes from this browser? Back up first if you may need them.')){clearTimeout(timer);localStorage.removeItem(KEY);location.reload();}};
+const root=document.documentElement,tb=$('#themeBtn');const paint=()=>tb.textContent=root.dataset.theme==='dark'?'Light':'Dark';paint();
+tb.onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('dpdpw-theme',root.dataset.theme)}catch(e){}paint();if(S.step==='roadmap')roadmap();};
+
+/* ---------- start ---------- */
+dl();Object.keys(TABLES).forEach(renderTable);score();gaps();ctlFilter();
+const h=location.hash.slice(1);go(STEPS.some(s=>s[0]===h)?h:S.step||'overview');
 }
 </script>
 </body>

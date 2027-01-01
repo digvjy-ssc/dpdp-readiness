@@ -1,6 +1,6 @@
 # DPDP readiness and gap assessment
 
-A free self-assessment for organisations in India against the Digital Personal Data Protection Act 2023 and DPDP Rules 2025. Produces a weighted readiness score and a prioritised gap list.
+A free, step-by-step workbench for implementing the DPDP Act 2023 and DPDP Rules 2025: scope, readiness checklist with gap register, data inventory, safeguards, action plan, roadmap, rights-request register and document register.
 
 Live: https://digvjy-ssc.github.io/dpdp-readiness/
 
