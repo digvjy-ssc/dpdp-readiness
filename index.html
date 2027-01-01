@@ -87,8 +87,8 @@ textarea{min-height:38px;resize:vertical}
 .chip{font:600 13.5px Inter,sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--soft);border-radius:999px;padding:4px 11px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
 .domain{margin-top:20px}
-.domain>h2{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:19px}
-.domain>h2 span{font:500 13.5px Inter,sans-serif;color:var(--mute)}
+.domain>h2{display:flex;border-bottom:2px solid var(--c);padding-bottom:6px;justify-content:space-between;gap:10px;align-items:baseline;font-size:19px}
+.domain>h2 span:last-child{margin-left:auto;font:500 13.5px Inter,sans-serif;color:var(--mute)}
 .ctl{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:9px;padding:14px 16px;margin-top:10px}
 .ctl[data-a=yes]{border-left-color:var(--ok)}.ctl[data-a=partial]{border-left-color:var(--part)}.ctl[data-a=no]{border-left-color:var(--red)}
 .ctl .head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:start}
@@ -126,6 +126,33 @@ tr.overdue td:first-child{box-shadow:inset 4px 0 0 var(--red)}
 .legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 footer{margin-top:20px;padding:20px 0 40px;border-top:1px solid var(--line)}
 footer p{font-size:14px;color:var(--mute)}
+
+/* colour */
+.stripe{height:4px;background:linear-gradient(90deg,#4263eb,#1098ad,#37b24d,#f59f00,#f76707,#d6336c,#ae3ec9)}
+[data-step=overview],#v-overview{--c:#4263eb}[data-step=scope],#v-scope{--c:#1098ad}[data-step=check],#v-check{--c:#7048e8}[data-step=inventory],#v-inventory{--c:#1c7ed6}[data-step=safeguards],#v-safeguards{--c:#2f9e44}[data-step=tasks],#v-tasks{--c:#e8590c}[data-step=roadmap],#v-roadmap{--c:#d6336c}[data-step=requests],#v-requests{--c:#0c8599}[data-step=documents],#v-documents{--c:#ae3ec9}
+.rail .n{border-color:var(--c);color:var(--c)}
+.rail button[aria-current=step]{background:color-mix(in srgb,var(--c) 12%,transparent);box-shadow:inset 3px 0 0 var(--c)}
+.rail .done .n{background:var(--c);border-color:var(--c);color:#fff}
+.view h1{display:flex;align-items:center;gap:12px}
+.view h1::before{content:"";width:8px;align-self:stretch;border-radius:4px;background:var(--c)}
+.why div{border-top:3px solid var(--c);background:color-mix(in srgb,var(--c) 5%,var(--panel))}
+.why b{color:var(--c)}
+main .btn.main,main .chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+main summary{color:var(--c)}
+.seg button[data-v=yes][aria-pressed=true]{background:#2f9e44;color:#fff}
+.seg button[data-v=partial][aria-pressed=true]{background:#f59f00;color:#1b1b1b}
+.seg button[data-v=na][aria-pressed=true]{background:#868e96;color:#fff}
+.q .seg button[data-v=yes][aria-pressed=true]{background:#1098ad}
+.ctl[data-a=partial]{border-left-color:#f59f00}.ctl[data-a=yes]{border-left-color:#2f9e44}
+.fig{border-top:4px solid var(--fc,var(--line))}
+.fig.alarm{--fc:var(--red)}
+.readout .meter i{background:var(--mc,#f2f4f6)}
+td select[data-val]{font-weight:600;border-radius:999px;padding:4px 10px;min-width:124px}
+td select[data-val="Done"],td select[data-val="In place"],td select[data-val="Approved"],td select[data-val="Confirmed"],td select[data-val="Closed"]{background:color-mix(in srgb,#2f9e44 18%,var(--panel));color:light-dark(#1f6f31,#8ce99a)}
+td select[data-val="In progress"],td select[data-val="Draft"],td select[data-val="Under review"]{background:color-mix(in srgb,#f59f00 20%,var(--panel));color:light-dark(#8a5300,#ffd43b)}
+td select[data-val="Blocked"],td select[data-val="Open"]{background:color-mix(in srgb,#e03131 15%,var(--panel));color:var(--red)}
+td select[data-val="Not started"]{background:var(--fill);color:var(--soft)}
+th{border-bottom:2px solid var(--c)}
 [hidden]{display:none!important}
 @media print{header,.rail,.nav,.row,.seg,.btn,.del,.note,details{display:none!important}.layout{display:block}body{background:#fff}.ctl,.panel{break-inside:avoid}td input,td select,td textarea{border:0}}
 </style>
@@ -136,7 +163,7 @@ footer p{font-size:14px;color:var(--mute)}
  <button class="hbtn" id="exportBtn" type="button" title="Save all your work as a file">Back up</button>
  <label class="hbtn" style="display:inline-grid;place-items:center" title="Load a backup file">Restore<input type="file" id="importIn" accept="application/json" hidden></label>
  <button class="hbtn" id="themeBtn" type="button">Dark</button>
-</div></header>
+</div><div class="stripe"></div></header>
 
 <div class="wrap">
  <div class="note"><b>For anyone using this page:</b> work through the steps to check your organisation’s readiness, record gaps and plan the implementation. It is a self-assessment and planning aid, not legal advice, an audit or a certification; confirm interpretations with qualified counsel. Everything you enter is saved only in this browser on this device. Use <b>Back up</b> regularly, and to move your work to another device.</div>
@@ -265,6 +292,7 @@ const C=[
  ['f2','sdf',3,'Data protection impact assessments and an annual independent data audit are carried out','S. 10(2)(b)-(c), Rule 13','DPIA reports; audit report; board minutes','Significant Data Fiduciaries must assess and audit annually and act on the findings.','An annual audit by an independent auditor, with findings presented to the board.','Plan the DPIA and annual audit cycle.','sdf','Management, IT',['When is the first independent audit due?'],'Governance'],
  ['x1','xb',2,'Cross-border transfers and overseas access are mapped and checked against government restrictions and sector rules','S. 16, Rule 15','Transfer map; check of notified restrictions; contracts','Transfers are permitted unless the government restricts a country, but sector regulators may impose stricter rules. Remote access from abroad counts.','A transfer map shows HR data in an overseas cloud region and read access by a group company abroad.','Map transfers and access from abroad, and monitor notifications and sector rules.','xborder','IT, HR, Management',['Who outside India can see our personal data, and in which systems?'],'Vendors']];
 const W={3:'High',2:'Medium',1:'Low'};
+const DC={gov:'#4263eb',map:'#1c7ed6',notice:'#7048e8',rights:'#0c8599',sec:'#2f9e44',breach:'#e8590c',ret:'#d6336c',vend:'#ae3ec9',kids:'#f59f00',sdf:'#5c7cfa',xb:'#1098ad'};
 const WS=['Governance','Inventory','Notice and consent','Rights','Security','Breach','Retention','Vendors','Children','Training'];
 
 const TABLES={
@@ -307,7 +335,7 @@ function rail(){
  $('#rail').innerHTML=STEPS.map(([k,t],i)=>{const [d,st]=stepStatus(k);return `<button type="button" data-step="${k}" class="${d?'done':''}" ${S.step===k?'aria-current="step"':''}><span class="n">${i?(d?'✓':i):'◎'}</span><span>${t}</span><span class="st">${st}</span></button>`}).join('');
 }
 function go(k){
- S.step=k;save();$$('.view').forEach(v=>v.hidden=v.id!=='v-'+k);
+ S.step=k;save();$('.nav').style.setProperty('--c',getComputedStyle($('#v-'+k)).getPropertyValue('--c'));$$('.view').forEach(v=>v.hidden=v.id!=='v-'+k);
  const i=STEPS.findIndex(s=>s[0]===k);$('#prevBtn').style.visibility=i===0?'hidden':'visible';$('#nextBtn').hidden=i===STEPS.length-1;
  $('#nextBtn').textContent=i===0?'Start with Step 1 →':`Next: ${STEPS[i+1]?.[1]} →`;
  if(k==='roadmap')roadmap();if(k==='overview')overview();if(k==='check')gaps();
@@ -325,7 +353,7 @@ $('#scopeQs').innerHTML=SCOPE.map(([k,q,h])=>`<div class="q" data-s="${k}"><div>
 
 /* ---------- checklist ---------- */
 const byDom=Object.keys(D).map(d=>[d,C.filter(c=>c[1]===d)]);
-$('#controls').innerHTML=byDom.map(([d,cs])=>`<div class="domain" data-d="${d}"><h2>${D[d]} <span data-dc="${d}"></span></h2>${cs.map(c=>`
+$('#controls').innerHTML=byDom.map(([d,cs])=>`<div class="domain" data-d="${d}" style="--c:${DC[d]}"><h2><span style="width:12px;height:12px;border-radius:3px;background:${DC[d]};display:inline-block;margin-right:8px"></span>${D[d]} <span data-dc="${d}"></span></h2>${cs.map(c=>`
 <div class="ctl" data-c="${c[0]}" data-a="${S.a[c[0]]||''}">
  <div class="head"><div><h3>${esc(c[3])}</h3><div class="ref">${esc(c[4])}</div></div>${seg(c[3],[['yes','Yes'],['partial','Partial'],['no','No'],['na','N/A']],S.a[c[0]])}</div>
  <div class="tags"><span class="tag">Weight: ${W[c[2]]} (${c[2]})</span><span class="tag">Ask: ${esc(c[10])}</span></div>
@@ -372,7 +400,7 @@ function dl(){let d=$('#divList');if(!d){d=document.createElement('datalist');d.
 const reqDays=r=>r.received?days(r.received,r.status==='Closed'&&r.closed?r.closed:today()):'';
 function cell(k,r,c){const [key,,type]=c,v=r[key]??'';
  if(type==='calc'){const n=reqDays(r);return `<td>${n===''?'':`<span class="${n>30&&r.status!=='Closed'?'red':''}">${n}</span>${r.status!=='Closed'?`<div style="font-size:12px;color:var(--mute)">${n>90?'Past 90-day limit':n>30?'Past 30-day target':(30-n)+' to target'}</div>`:''}`}</td>`;}
- if(Array.isArray(type))return `<td><select data-k="${key}">${(type.includes(v)||!v?type:[v,...type]).map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select></td>`;
+ if(Array.isArray(type))return `<td><select data-k="${key}" ${key==='status'?`data-val="${esc(v||type[0])}"`:''}>${(type.includes(v)||!v?type:[v,...type]).map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select></td>`;
  if(type==='date')return `<td><input type="date" data-k="${key}" value="${esc(v)}"></td>`;
  if(type==='div')return `<td><input list="divList" data-k="${key}" value="${esc(v)}"></td>`;
  if(type==='w')return `<td class="w"><textarea rows="1" data-k="${key}">${esc(v)}</textarea></td>`;
@@ -412,17 +440,17 @@ document.addEventListener('input',e=>{
  if(k==='requests'&&t.dataset.k==='status'&&t.value==='Closed'&&!r.closed)r.closed=today();
  save();rail();
 });
-document.addEventListener('change',e=>{const tb=e.target.closest('[data-table]');if(tb&&(e.target.tagName==='SELECT'||e.target.type==='date'))renderTable(tb.dataset.table);});
+document.addEventListener('change',e=>{if(e.target.dataset.val!==undefined)e.target.dataset.val=e.target.value;const tb=e.target.closest('[data-table]');if(tb&&(e.target.tagName==='SELECT'||e.target.type==='date'))renderTable(tb.dataset.table);});
 
 /* ---------- overview ---------- */
 function overview(){
  const s=score(),gl=gapList(),t=S.t.tasks,td=today();
- $('#pct').textContent=s.p+'%';$('#meter').style.width=s.p+'%';
+ $('#pct').textContent=s.p+'%';$('#meter').style.width=s.p+'%';$('#meter').style.setProperty('--mc',s.p>=85?'#51cf66':s.p>=60?'#94d82d':s.p>=35?'#fcc419':'#ff6b6b');
  $('#band').textContent=!s.ans?'Not started':s.p>=85?'Largely ready':s.p>=60?'Progressing, gaps remain':s.p>=35?'Early stage':'Significant gaps';
  $('#answered').textContent=`${s.ans} of ${s.app} applicable controls answered`;
- $('#domBars').innerHTML=Object.entries(s.dom).map(([d,[tt,g]])=>`<div class="dom"><span>${D[d]}</span><div class="track"><i style="width:${tt?g*100/tt:0}%"></i></div><b>${tt?Math.round(g*100/tt):0}%</b></div>`).join('');
+ $('#domBars').innerHTML=Object.entries(s.dom).map(([d,[tt,g]])=>`<div class="dom"><span>${D[d]}</span><div class="track"><i style="width:${tt?g*100/tt:0}%;background:${DC[d]}"></i></div><b>${tt?Math.round(g*100/tt):0}%</b></div>`).join('');
  const p1=gl.filter(x=>x.pr==='P1').length,od=t.filter(x=>x.status!=='Done'&&x.due&&x.due<td).length,inv=S.t.inventory,openR=S.t.requests.filter(x=>x.status!=='Closed').length,dd=days(td,DEADLINE);
- $('#figs').innerHTML=[[p1,'P1 gaps',p1>0],[`${t.filter(x=>x.status==='Done').length}/${t.length}`,'tasks done'],[od,'tasks overdue',od>0],[`${inv.filter(x=>x.status==='Confirmed').length}/${inv.length}`,'inventory rows confirmed'],[openR,'open rights requests'],[dd>0?dd:0,'days to 13 May 2027',dd<60]].map(([b,s,al])=>`<div class="fig ${al?'alarm':''}"><b>${b}</b><span>${s}</span></div>`).join('');
+ $('#figs').innerHTML=[[p1,'P1 gaps',p1>0],[`${t.filter(x=>x.status==='Done').length}/${t.length}`,'tasks done'],[od,'tasks overdue',od>0],[`${inv.filter(x=>x.status==='Confirmed').length}/${inv.length}`,'inventory rows confirmed'],[openR,'open rights requests'],[dd>0?dd:0,'days to 13 May 2027',dd<60]].map(([b,s,al],i)=>`<div class="fig ${al?'alarm':''}" style="--fc:${al?'var(--red)':['#e03131','#2f9e44','#e8590c','#1c7ed6','#0c8599','#4263eb'][i]}"><b>${b}</b><span>${s}</span></div>`).join('');
  const nx=t.filter(x=>x.status!=='Done'&&x.due).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,6);
  $('#nextTasks').innerHTML=nx.map(x=>`<li><span>${esc(x.task)}<br><small style="white-space:normal">${esc(x.owner||'No owner')} · ${esc(x.ws)}</small></span><small class="${x.due<td?'red':''}">${new Date(x.due).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</small></li>`).join('')||'<li>No open tasks with due dates.</li>';
 }
